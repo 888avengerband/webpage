@@ -48,6 +48,7 @@ const [currentMonth, setCurrentMonth] = useState<number>(todayMonth);
 
   // Add Event Modal State
   const [isAddOpen, setIsAddOpen] = useState(false);
+  const [selectedDayDate, setSelectedDayDate] = useState<string | null>(null);
   const [editingEventId, setEditingEventId] = useState<string | null>(null);
   const [title, setTitle] = useState('Band Practice');
   const [eventType, setEventType] = useState<EventType>('rehearsal');
@@ -385,8 +386,9 @@ const [currentMonth, setCurrentMonth] = useState<number>(todayMonth);
                 <div
                   key={dateStr}
                   onClick={() => {
-                    if (isAdmin) {
-                      setDate(dateStr);
+                    if (dayEvents.length > 0) {
+                      setSelectedDayDate(dateStr);
+                    } else if (isAdmin) {
                       openAddEvent(dateStr);
                     }
                   }}
@@ -581,6 +583,45 @@ const [currentMonth, setCurrentMonth] = useState<number>(todayMonth);
         </div>
       </div>
 
+      {/* Modal: Events for selected calendar day (including past dates) */}
+      {selectedDayDate && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-in fade-in duration-150">
+          <div className="bg-white rounded-2xl max-w-xl w-full p-5 shadow-2xl border border-slate-200 space-y-4 max-h-[90vh] overflow-y-auto">
+            <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+              <div>
+                <h3 className="font-heading text-base font-bold text-slate-900">Events on {new Date(selectedDayDate + 'T12:00:00').toLocaleDateString('en-CA', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}</h3>
+                <p className="text-xs text-slate-500">All scheduled events for this date</p>
+              </div>
+              <button type="button" onClick={() => setSelectedDayDate(null)} className="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100">✕</button>
+            </div>
+            <div className="space-y-3">
+              {calendarEvents.filter(evt => evt.date === selectedDayDate).sort((a, b) => a.start_time.localeCompare(b.start_time)).map(evt => (
+                <div key={evt.id} className="rounded-xl border border-slate-200 p-4 space-y-2">
+                  <div className="flex items-start justify-between gap-3">
+                    <div>
+                      <h4 className="font-bold text-slate-900">{evt.title}</h4>
+                      <p className="text-xs text-slate-600">{evt.start_time}–{evt.end_time} · {evt.location}</p>
+                    </div>
+                    <span className="text-[10px] font-semibold rounded-full border px-2 py-1 text-slate-600">{getBadgeForType(evt.event_type).label}</span>
+                  </div>
+                  {evt.dress_code && <p className="text-xs text-slate-600"><strong>Dress:</strong> {evt.dress_code}</p>}
+                  {evt.notes && <p className="text-xs text-slate-500 whitespace-pre-wrap">{evt.notes}</p>}
+                  <div className="flex flex-wrap gap-2 pt-1">
+                    {isAdmin && onSelectRehearsalDate && <button type="button" onClick={() => { setSelectedDayDate(null); onSelectRehearsalDate(evt.date, evt.title); }} className="px-3 py-1.5 rounded-lg bg-sky-50 text-sky-700 text-xs font-semibold">Roll-Call</button>}
+                    <button type="button" onClick={() => { setSelectedDayDate(null); downloadIcs(evt); }} className="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold">Download .ics</button>
+                    {isAdmin && <button type="button" onClick={() => { setSelectedDayDate(null); openEditEvent(evt); }} className="px-3 py-1.5 rounded-lg bg-sky-600 text-white text-xs font-semibold">Edit Event</button>}
+                    {isAdmin && <button type="button" onClick={() => { setSelectedDayDate(null); onDeleteEvent(evt.id, evt.title, 'Date: ' + evt.date + ' (' + evt.start_time + ' - ' + evt.end_time + ')'); }} className="px-3 py-1.5 rounded-lg bg-rose-50 text-rose-700 text-xs font-semibold">Delete</button>}
+                  </div>
+                </div>
+              ))}
+            </div>
+            {isAdmin && <button type="button" onClick={() => { setSelectedDayDate(null); openAddEvent(selectedDayDate); }} className="w-full px-4 py-2 rounded-xl bg-sky-600 text-white text-sm font-bold">Add Another Event on This Date</button>}
+            <div className="flex justify-end">
+              <button type="button" onClick={() => setSelectedDayDate(null)} className="px-4 py-2 rounded-xl border border-slate-200 text-slate-600 text-sm font-semibold">Close</button>
+            </div>
+          </div>
+        </div>
+      )}
       {/* ========================================================================= */}
       {/* MODAL: ADD CALENDAR EVENT / REHEARSAL DATE (ADMIN ONLY) */}
       {/* ========================================================================= */}
