@@ -583,7 +583,7 @@ export const MinimalDashboard: React.FC<MinimalDashboardProps> = ({
 
   const handleExportCsv = (datesToExport: string[] = [activeRehearsalDate]) => {
     const selectedDates = [...datesToExport].sort();
-    const members = profiles.filter(p => p.role === 'member').sort((a, b) => `${a.last_name} ${a.first_name}`.localeCompare(`${b.last_name} ${b.first_name}`));
+    const members = profiles.filter(p => p.role === 'admin' || !isOfficerRank(p.rank)).sort((a, b) => `${a.last_name} ${a.first_name}`.localeCompare(`${b.last_name} ${b.first_name}`));
     const workbook = XLSX.utils.book_new();
     const usedNames = new Set<string>();
     const addSheet = (baseName: string, rows: (string | number)[][]) => {
