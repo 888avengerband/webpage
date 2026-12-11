@@ -1890,7 +1890,7 @@ export const MinimalDashboard: React.FC<MinimalDashboardProps> = ({
             <div className="flex justify-end gap-2"><button type="button" onClick={() => setExportEventsOpen(false)} className="px-3 py-2 rounded-lg border text-xs">Cancel</button><button type="button" disabled={!selectedExportDates.length} onClick={() => handleExportCsv(selectedExportDates)} className="px-4 py-2 rounded-lg bg-sky-600 text-white text-xs font-bold disabled:opacity-40">Export Excel workbook</button></div>
           </div>
         </div>
-      )}}
+      )}
 
       <AddMemberModal
         isOpen={isAddMemberOpen}
