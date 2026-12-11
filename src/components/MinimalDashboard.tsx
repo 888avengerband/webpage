@@ -1,4 +1,5 @@
 import React, { useState, useMemo, useEffect } from 'react';
+import * as XLSX from 'xlsx';
 import {
   Music,
   Calendar,
@@ -273,6 +274,7 @@ export const MinimalDashboard: React.FC<MinimalDashboardProps> = ({
   const [selectedRollCallEventTitle, setSelectedRollCallEventTitle] = useState('');
   const [exportEventsOpen, setExportEventsOpen] = useState(false);
   const [selectedExportDates, setSelectedExportDates] = useState<string[]>([]);
+  const [exportLayout, setExportLayout] = useState<'user' | 'event'>('event');
 
   // Cadets for Attendance Roll Call: include admins as well as non-officer personnel
   const attendanceCadets = useMemo(() => {
@@ -580,36 +582,50 @@ export const MinimalDashboard: React.FC<MinimalDashboardProps> = ({
   };
 
   const handleExportCsv = (datesToExport: string[] = [activeRehearsalDate]) => {
-    const headers = ['Cadet Name', 'Rank', 'Cadet365 Email', 'Instrument', 'Date', 'Status'];
-    const rows: string[][] = [];
-
-    profiles
-      .filter(p => p.role === 'member')
-      .forEach(cadet => {
-        datesToExport.forEach(date => {
-          const rec = attendanceRecords.find(
-            r => r.profile_id === cadet.id && r.date === date
-          );
-          const status = rec ? rec.status : 'Unrecorded';
-          rows.push([
-            `"${cadet.first_name} ${cadet.last_name}"`,
-            cadet.rank,
-            cadet.cadet365_email,
-            `"${cadet.instrument}"`,
-            date,
-            `"${status}"`,
-          ]);
+    const selectedDates = [...datesToExport].sort();
+    const members = profiles.filter(p => p.role === 'member').sort((a, b) => `${a.last_name} ${a.first_name}`.localeCompare(`${b.last_name} ${b.first_name}`));
+    const workbook = XLSX.utils.book_new();
+    const usedNames = new Set<string>();
+    const addSheet = (baseName: string, rows: (string | number)[][]) => {
+      let name = baseName.replace(/[\\/?*\[\]:]/g, ' ').trim().slice(0, 31) || 'Attendance';
+      let candidate = name;
+      let suffix = 2;
+      while (usedNames.has(candidate.toLowerCase())) {
+        const ending = ` (${suffix++})`;
+        candidate = name.slice(0, 31 - ending.length) + ending;
+      }
+      usedNames.add(candidate.toLowerCase());
+      const sheet = XLSX.utils.aoa_to_sheet(rows);
+      sheet['!cols'] = rows[0]?.map((_, i) => ({ wch: Math.min(32, Math.max(12, ...rows.map(row => String(row[i] ?? '').length + 2)) ) }));
+      XLSX.utils.book_append_sheet(workbook, sheet, candidate);
+    };
+    if (exportLayout === 'user') {
+      members.forEach(cadet => {
+        const rows: (string | number)[][] = [['Date', 'Event', 'Rank', 'Cadet Name', 'Cadet365 Email', 'Instrument', 'Status']];
+        selectedDates.forEach(date => {
+          const eventTitle = calendarEvents.filter(evt => evt.date === date).map(evt => evt.title).join(' / ') || 'Rehearsal / Event';
+          const rec = attendanceRecords.find(r => r.profile_id === cadet.id && r.date === date);
+          rows.push([date, eventTitle, cadet.rank, `${cadet.first_name} ${cadet.last_name}`, cadet.cadet365_email, cadet.instrument, rec?.status || 'Unrecorded']);
         });
+        addSheet(`${cadet.last_name}, ${cadet.first_name}`, rows);
       });
-
-    const csvContent =
-      'data:text/csv;charset=utf-8,' +
-      [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
-
-    const link = document.createElement('a');
-    link.href = encodeURI(csvContent);
-    link.download = `888_Avenger_Attendance_${getVancouverDateString()}.csv`;
-    link.click();
+    } else {
+      selectedDates.forEach(date => {
+        const events = calendarEvents.filter(evt => evt.date === date);
+        const eventTitle = events.map(evt => evt.title).join(' / ') || 'Rehearsal / Event';
+        const rows: (string | number)[][] = [['Cadet Name', 'Rank', 'Cadet365 Email', 'Instrument', 'Date', 'Event', 'Status']];
+        members.forEach(cadet => {
+          const rec = attendanceRecords.find(r => r.profile_id === cadet.id && r.date === date);
+          rows.push([`${cadet.first_name} ${cadet.last_name}`, cadet.rank, cadet.cadet365_email, cadet.instrument, date, eventTitle, rec?.status || 'Unrecorded']);
+        });
+        addSheet(`${date} ${eventTitle}`, rows);
+      });
+    }
+    if (!workbook.SheetNames.length) {
+      window.alert('No members or events are available to export.');
+      return;
+    }
+    XLSX.writeFile(workbook, `888_Avenger_Attendance_${exportLayout === 'user' ? 'Per_User' : 'Per_Event'}_${getVancouverDateString()}.xlsx`);
     setExportEventsOpen(false);
   };
 
@@ -1864,13 +1880,17 @@ export const MinimalDashboard: React.FC<MinimalDashboardProps> = ({
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60">
           <div className="w-full max-w-lg max-h-[85vh] overflow-y-auto rounded-2xl bg-white p-5 shadow-2xl space-y-4">
             <div className="flex items-center justify-between"><h3 className="text-base font-bold text-slate-900">Export Attendance</h3><button type="button" onClick={() => setExportEventsOpen(false)} className="p-2 text-slate-500">✕</button></div>
-            <p className="text-xs text-slate-500">Choose the events to include in one CSV file. All registered cadets will be included for each selected event.</p>
+            <p className="text-xs text-slate-500">Choose how the Excel workbook should be organized. Each selected cadet or event will have its own worksheet tab along the bottom.</p>
+            <div className="grid grid-cols-2 gap-2">
+              <button type="button" onClick={() => setExportLayout('user')} className={`rounded-xl border p-3 text-left text-xs ${exportLayout === 'user' ? 'border-sky-500 bg-sky-50 text-sky-800' : 'border-slate-200 text-slate-600'}`}><strong className="block">Per user</strong><span>One tab per cadet</span></button>
+              <button type="button" onClick={() => setExportLayout('event')} className={`rounded-xl border p-3 text-left text-xs ${exportLayout === 'event' ? 'border-sky-500 bg-sky-50 text-sky-800' : 'border-slate-200 text-slate-600'}`}><strong className="block">Per event</strong><span>One tab per date/event</span></button>
+            </div>
             <div className="flex gap-2"><button type="button" onClick={() => setSelectedExportDates(rehearsalDates)} className="text-xs text-sky-700 font-semibold">Select all</button><button type="button" onClick={() => setSelectedExportDates([])} className="text-xs text-slate-500 font-semibold">Clear</button></div>
-            <div className="space-y-2">{rehearsalDates.map(d => { const title = calendarEvents.find(evt => evt.date === d)?.title || 'Rehearsal / Event'; return <label key={d} className="flex items-center gap-2 rounded-lg border border-slate-200 p-3 text-xs"><input type="checkbox" checked={selectedExportDates.includes(d)} onChange={e => setSelectedExportDates(prev => e.target.checked ? [...prev, d] : prev.filter(x => x !== d))} /><span className="font-semibold text-slate-800">{title}</span><span className="ml-auto text-slate-500 font-mono">{d}</span></label>; })}</div>
-            <div className="flex justify-end gap-2"><button type="button" onClick={() => setExportEventsOpen(false)} className="px-3 py-2 rounded-lg border text-xs">Cancel</button><button type="button" disabled={!selectedExportDates.length} onClick={() => handleExportCsv(selectedExportDates)} className="px-4 py-2 rounded-lg bg-sky-600 text-white text-xs font-bold disabled:opacity-40">Export {selectedExportDates.length} event(s)</button></div>
+            <div className="space-y-2">{rehearsalDates.map(d => { const title = calendarEvents.filter(evt => evt.date === d).map(evt => evt.title).join(' / ') || 'Rehearsal / Event'; return <label key={d} className="flex items-center gap-2 rounded-lg border border-slate-200 p-3 text-xs"><input type="checkbox" checked={selectedExportDates.includes(d)} onChange={e => setSelectedExportDates(prev => e.target.checked ? [...prev, d] : prev.filter(x => x !== d))} /><span className="font-semibold text-slate-800">{title}</span><span className="ml-auto text-slate-500 font-mono">{d}</span></label>; })}</div>
+            <div className="flex justify-end gap-2"><button type="button" onClick={() => setExportEventsOpen(false)} className="px-3 py-2 rounded-lg border text-xs">Cancel</button><button type="button" disabled={!selectedExportDates.length} onClick={() => handleExportCsv(selectedExportDates)} className="px-4 py-2 rounded-lg bg-sky-600 text-white text-xs font-bold disabled:opacity-40">Export Excel workbook</button></div>
           </div>
         </div>
-      )}
+      )}}
 
       <AddMemberModal
         isOpen={isAddMemberOpen}
