@@ -344,7 +344,18 @@ async function sendGmailEmail(request, env) {
       })
       .replace(/<(\/?)([a-z0-9]+)([^>]*)>/gi, (_tag, slash, name, attrs) => {
         const allowedTags = ['p','div','br','strong','b','em','i','u','s','strike','del','span','font','h1','h2','h3','ul','ol','li','blockquote'];
-        return allowedTags.includes(name.toLowerCase()) ? '<' + slash + name.toLowerCase() + (slash ? '' : attrs) + '>' : '';
+        if (!allowedTags.includes(name.toLowerCase())) return '';
+        if (slash) return '</' + name.toLowerCase() + '>';
+        let cleanAttrs = '';
+        const styleMatch = attrs.match(/\sstyle="([^"]*)"/i);
+        if (styleMatch) cleanAttrs += ' style="' + styleMatch[1] + '"';
+        if (name.toLowerCase() === 'font') {
+          const faceMatch = attrs.match(/\sface="([^"]*)"/i);
+          const sizeMatch = attrs.match(/\ssize="([1-7])"/i);
+          if (faceMatch && /^(Arial|Georgia|Verdana|Tahoma|Times New Roman|Courier New)$/i.test(faceMatch[1])) cleanAttrs += ' face="' + faceMatch[1] + '"';
+          if (sizeMatch) cleanAttrs += ' size="' + sizeMatch[1] + '"';
+        }
+        return '<' + name.toLowerCase() + cleanAttrs + '>';
       });
     const header = [
       `From: 888 Avenger Squad Band <${env.GMAIL_ADDRESS}>`,
