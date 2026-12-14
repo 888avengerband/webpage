@@ -154,6 +154,9 @@ export const MinimalDashboard: React.FC<MinimalDashboardProps> = ({
   const [emailSubject, setEmailSubject] = useState('');
   const [emailMessage, setEmailMessage] = useState('');
   const [emailSending, setEmailSending] = useState(false);
+  const [emailToSearch, setEmailToSearch] = useState('');
+  const [emailCcSearch, setEmailCcSearch] = useState('');
+  const [emailConfirmOpen, setEmailConfirmOpen] = useState(false);
   const [emailStatus, setEmailStatus] = useState<{ success: boolean; message: string } | null>(null);
 
   // Delete Confirmation Modal State (Reliable in-app confirmation)
@@ -1666,7 +1669,8 @@ export const MinimalDashboard: React.FC<MinimalDashboardProps> = ({
               if (checked) setEmailToIds(current => (current ?? recipients.map(p => p.id)).filter(item => item !== id));
             }
           };
-          const sendEmail = async () => {
+          const sendEmailNow = async () => {
+            setEmailConfirmOpen(false);
             const to = recipients.filter(p => toIds.includes(p.id)).map(p => p.cadet365_email.trim());
             const cc = recipients.filter(p => emailCcIds.includes(p.id)).map(p => p.cadet365_email.trim());
             if (!to.length && !cc.length) { setEmailStatus({ success: false, message: 'Select at least one recipient in To or CC.' }); return; }
@@ -1689,7 +1693,17 @@ export const MinimalDashboard: React.FC<MinimalDashboardProps> = ({
               setEmailStatus({ success: false, message: error.message || 'Email could not be sent.' });
             } finally { setEmailSending(false); }
           };
-          const renderRecipientList = (label: string, list: 'to' | 'cc', selected: string[]) => (
+          const requestSendEmail = () => {
+            const toCount = recipients.filter(p => toIds.includes(p.id)).length;
+            const ccCount = recipients.filter(p => emailCcIds.includes(p.id)).length;
+            if (!toCount && !ccCount) { setEmailStatus({ success: false, message: 'Select at least one recipient in To or CC.' }); return; }
+            if (!emailSubject.trim() || !emailMessage.trim()) { setEmailStatus({ success: false, message: 'Enter both a subject and a message.' }); return; }
+            setEmailConfirmOpen(true);
+          };
+          const renderRecipientList = (label: string, list: 'to' | 'cc', selected: string[]) => {
+            const search = list === 'to' ? emailToSearch : emailCcSearch;
+            const filteredRecipients = recipients.filter(person => `${person.rank} ${person.first_name} ${person.last_name} ${person.cadet365_email}`.toLowerCase().includes(search.trim().toLowerCase()));
+            return (
             <section className="rounded-xl border border-slate-200 p-4 space-y-3">
               <div className="flex items-center justify-between gap-2">
                 <h3 className="font-bold text-slate-900">{label} <span className="text-xs font-normal text-slate-500">({selected.length} selected)</span></h3>
@@ -1701,19 +1715,23 @@ export const MinimalDashboard: React.FC<MinimalDashboardProps> = ({
                   <button type="button" onClick={() => list === 'to' ? setEmailToIds([]) : setEmailCcIds([])} className="text-slate-500 font-semibold">Clear</button>
                 </div>
               </div>
+              <input type="search" value={search} onChange={e => list === 'to' ? setEmailToSearch(e.target.value) : setEmailCcSearch(e.target.value)} placeholder={`Search ${label} by name or email...`} className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-sky-500 focus:outline-none" />
               <div className="max-h-64 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 gap-2">
-                {recipients.map(person => (
+                {filteredRecipients.map(person => (
                   <label key={person.id} className="flex items-center gap-2 rounded-lg px-2 py-1.5 hover:bg-slate-50 text-xs cursor-pointer">
                     <input type="checkbox" checked={selected.includes(person.id)} onChange={e => toggleRecipient(person.id, list, e.target.checked)} className="rounded border-slate-300 text-sky-600 focus:ring-sky-500" />
                     <span className="min-w-0"><span className="block font-semibold text-slate-800">{person.rank} {person.first_name} {person.last_name}</span><span className="block text-slate-500 truncate">{person.cadet365_email}</span></span>
                   </label>
                 ))}
               </div>
+              {filteredRecipients.length === 0 && <p className="text-xs text-slate-500">No matching recipients.</p>}
             </section>
-          );
+            );
+          };
           return (
             <div className="space-y-5">
               <div><h2 className="text-lg font-bold text-slate-900 flex items-center gap-2"><Mail className="w-5 h-5 text-sky-600" />Send Email</h2><p className="text-xs text-slate-500 mt-1">Choose recipients from the full band roster. A person can be in To or CC, not both.</p></div>
+              <div className="rounded-xl bg-sky-50 border border-sky-100 px-4 py-3 text-sm font-semibold text-sky-900">Recipients selected: {toIds.length} in To · {emailCcIds.length} in CC · {toIds.length + emailCcIds.length} total</div>
               <div className="grid grid-cols-1 xl:grid-cols-2 gap-4">
                 {renderRecipientList('To', 'to', toIds)}
                 {renderRecipientList('CC', 'cc', emailCcIds)}
@@ -1722,8 +1740,19 @@ export const MinimalDashboard: React.FC<MinimalDashboardProps> = ({
                 <div><label className="block text-xs font-semibold text-slate-700 mb-1">Subject</label><input value={emailSubject} onChange={e => setEmailSubject(e.target.value)} maxLength={200} className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" placeholder="Email subject" /></div>
                 <div><label className="block text-xs font-semibold text-slate-700 mb-1">Message</label><textarea value={emailMessage} onChange={e => setEmailMessage(e.target.value)} rows={8} maxLength={20000} className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" placeholder="Write your email..." /></div>
                 {emailStatus && <p className={`text-xs font-semibold ${emailStatus.success ? 'text-emerald-700' : 'text-rose-700'}`}>{emailStatus.message}</p>}
-                <div className="flex justify-end"><button type="button" disabled={emailSending} onClick={sendEmail} className="inline-flex items-center gap-2 rounded-xl bg-sky-600 hover:bg-sky-500 disabled:opacity-50 px-5 py-2.5 text-sm font-bold text-white"><Send className="w-4 h-4" />{emailSending ? 'Sending...' : 'Send Email'}</button></div>
+                <div className="flex justify-end"><button type="button" disabled={emailSending} onClick={requestSendEmail} className="inline-flex items-center gap-2 rounded-xl bg-sky-600 hover:bg-sky-500 disabled:opacity-50 px-5 py-2.5 text-sm font-bold text-white"><Send className="w-4 h-4" />{emailSending ? 'Sending...' : 'Send Email'}</button></div>
               </div>
+              {emailConfirmOpen && (
+                <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/50 p-4" role="dialog" aria-modal="true" aria-labelledby="email-confirm-title">
+                  <div className="w-full max-w-xl max-h-[85vh] overflow-y-auto rounded-2xl bg-white p-5 shadow-2xl space-y-4">
+                    <div><h3 id="email-confirm-title" className="text-lg font-bold text-slate-900">Confirm email</h3><p className="text-sm text-slate-600 mt-1">You are about to send this email to {toIds.length + emailCcIds.length} recipient(s).</p></div>
+                    <div className="rounded-lg bg-slate-50 p-3 space-y-2 text-sm"><p><strong>To ({toIds.length}):</strong> {recipients.filter(p => toIds.includes(p.id)).map(p => `${p.first_name} ${p.last_name}`).join(', ') || 'None'}</p><p><strong>CC ({emailCcIds.length}):</strong> {recipients.filter(p => emailCcIds.includes(p.id)).map(p => `${p.first_name} ${p.last_name}`).join(', ') || 'None'}</p></div>
+                    <div><p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Subject</p><p className="text-sm text-slate-900 break-words">{emailSubject}</p></div>
+                    <div><p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Message</p><p className="text-sm text-slate-700 whitespace-pre-wrap break-words">{emailMessage}</p></div>
+                    <div className="flex justify-end gap-2"><button type="button" disabled={emailSending} onClick={() => setEmailConfirmOpen(false)} className="rounded-xl border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700">Cancel</button><button type="button" disabled={emailSending} onClick={sendEmailNow} className="rounded-xl bg-sky-600 px-4 py-2 text-sm font-bold text-white disabled:opacity-50">{emailSending ? 'Sending...' : 'Confirm & Send'}</button></div>
+                  </div>
+                </div>
+              )}
             </div>
           );
         })()}
