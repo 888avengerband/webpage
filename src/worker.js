@@ -357,7 +357,12 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
 
-    if (url.pathname === '/api/admin/send-email') {\n      if (request.method !== 'POST') return json({ error: 'Method not allowed.' }, 405);\n      return sendGmailEmail(request, env);\n    }\n\n    if (url.pathname === '/api/admin/create-member') {
+    if (url.pathname === '/api/admin/send-email') {
+      if (request.method !== 'POST') return json({ error: 'Method not allowed.' }, 405);
+      return sendGmailEmail(request, env);
+    }
+
+    if (url.pathname === '/api/admin/create-member') {
       if (request.method !== 'POST') return json({ error: 'Method not allowed.' }, 405);
       return createMember(request, env);
     }
