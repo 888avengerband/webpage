@@ -36,6 +36,7 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useBandData } from '../context/BandDataContext';
+import { getSupabaseClient } from '../lib/supabase';
 import {
   CadetAssignedMusic,
   CADET_RANKS,
@@ -147,7 +148,13 @@ export const MinimalDashboard: React.FC<MinimalDashboardProps> = ({
 
   // Active sub-tab depending on role
   const [memberTab, setMemberTab] = useState<'locker' | 'mros' | 'calendar' | 'attendance' | 'absence' | 'profile'>('locker');
-  const [adminTab, setAdminTab] = useState<'rollcall' | 'calendar' | 'roster' | 'music' | 'my-parts' | 'mros' | 'profile'>('rollcall');
+  const [adminTab, setAdminTab] = useState<'rollcall' | 'calendar' | 'roster' | 'music' | 'my-parts' | 'mros' | 'profile' | 'send-email'>('rollcall');
+  const [emailToIds, setEmailToIds] = useState<string[] | null>(null);
+  const [emailCcIds, setEmailCcIds] = useState<string[]>([]);
+  const [emailSubject, setEmailSubject] = useState('');
+  const [emailMessage, setEmailMessage] = useState('');
+  const [emailSending, setEmailSending] = useState(false);
+  const [emailStatus, setEmailStatus] = useState<{ success: boolean; message: string } | null>(null);
 
   // Delete Confirmation Modal State (Reliable in-app confirmation)
   const [deleteConfirmItem, setDeleteConfirmItem] = useState<{
@@ -727,6 +734,7 @@ export const MinimalDashboard: React.FC<MinimalDashboardProps> = ({
                 { id: 'music', label: 'Music & Parts Manager', icon: Music, count: sheetMusic.length },
                 { id: 'my-parts', label: 'My Parts', icon: Music, count: myAssignedMusic.length },
                 { id: 'mros', label: 'Important Documents', icon: FileSpreadsheet },
+                { id: 'send-email', label: 'Send Email', icon: Mail },
                 { id: 'profile', label: 'Admin / Officer Profile', icon: User },
               ]).map(item => {
                 const Icon = item.icon;
@@ -845,6 +853,7 @@ export const MinimalDashboard: React.FC<MinimalDashboardProps> = ({
                 { id: 'music', label: 'Music & Parts Manager', icon: Music, count: sheetMusic.length },
                 { id: 'my-parts', label: 'My Parts', icon: Music, count: myAssignedMusic.length },
                 { id: 'mros', label: 'Important Documents', icon: FileSpreadsheet },
+                { id: 'send-email', label: 'Send Email', icon: Mail },
                 { id: 'profile', label: 'Admin / Officer Profile', icon: User },
               ].map(t => {
                 const Icon = t.icon;
@@ -1637,6 +1646,87 @@ export const MinimalDashboard: React.FC<MinimalDashboardProps> = ({
         )}
 
         {role === 'admin' && adminTab === 'mros' && <MROSection isAdmin={true} />}
+
+
+        {role === 'admin' && adminTab === 'send-email' && (() => {
+          const recipients = profiles
+            .filter(p => p.cadet365_email?.trim())
+            .sort((a, b) => a.last_name.localeCompare(b.last_name) || a.first_name.localeCompare(b.first_name));
+          const toIds = emailToIds ?? recipients.map(p => p.id);
+          const toggleRecipient = (id: string, list: 'to' | 'cc', checked: boolean) => {
+            if (list === 'to') {
+              setEmailToIds(current => {
+                const next = new Set(current ?? recipients.map(p => p.id));
+                if (checked) next.add(id); else next.delete(id);
+                return Array.from(next);
+              });
+              if (checked) setEmailCcIds(current => current.filter(item => item !== id));
+            } else {
+              setEmailCcIds(current => checked ? [...current.filter(item => item !== id), id] : current.filter(item => item !== id));
+              if (checked) setEmailToIds(current => (current ?? recipients.map(p => p.id)).filter(item => item !== id));
+            }
+          };
+          const sendEmail = async () => {
+            const to = recipients.filter(p => toIds.includes(p.id)).map(p => p.cadet365_email.trim());
+            const cc = recipients.filter(p => emailCcIds.includes(p.id)).map(p => p.cadet365_email.trim());
+            if (!to.length && !cc.length) { setEmailStatus({ success: false, message: 'Select at least one recipient in To or CC.' }); return; }
+            if (!emailSubject.trim() || !emailMessage.trim()) { setEmailStatus({ success: false, message: 'Enter both a subject and a message.' }); return; }
+            const supabase = getSupabaseClient();
+            if (!supabase) { setEmailStatus({ success: false, message: 'Your authenticated session is unavailable. Please sign in again.' }); return; }
+            setEmailSending(true); setEmailStatus(null);
+            try {
+              const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
+              if (sessionError || !sessionData.session) throw new Error('Your session has expired. Please sign in again.');
+              const response = await fetch('/api/admin/send-email', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${sessionData.session.access_token}` },
+                body: JSON.stringify({ to, cc, subject: emailSubject.trim(), message: emailMessage }),
+              });
+              const result = await response.json().catch(() => ({}));
+              if (!response.ok) throw new Error(result.error || 'Email could not be sent.');
+              setEmailStatus({ success: true, message: `Email sent successfully to ${result.sent} recipient(s).` });
+            } catch (error: any) {
+              setEmailStatus({ success: false, message: error.message || 'Email could not be sent.' });
+            } finally { setEmailSending(false); }
+          };
+          const renderRecipientList = (label: string, list: 'to' | 'cc', selected: string[]) => (
+            <section className="rounded-xl border border-slate-200 p-4 space-y-3">
+              <div className="flex items-center justify-between gap-2">
+                <h3 className="font-bold text-slate-900">{label} <span className="text-xs font-normal text-slate-500">({selected.length} selected)</span></h3>
+                <div className="flex gap-2 text-xs">
+                  <button type="button" onClick={() => {
+                    if (list === 'to') { setEmailToIds(recipients.map(p => p.id)); setEmailCcIds([]); }
+                    else { setEmailCcIds(recipients.map(p => p.id)); setEmailToIds([]); }
+                  }} className="text-sky-700 font-semibold">Select all</button>
+                  <button type="button" onClick={() => list === 'to' ? setEmailToIds([]) : setEmailCcIds([])} className="text-slate-500 font-semibold">Clear</button>
+                </div>
+              </div>
+              <div className="max-h-64 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 gap-2">
+                {recipients.map(person => (
+                  <label key={person.id} className="flex items-center gap-2 rounded-lg px-2 py-1.5 hover:bg-slate-50 text-xs cursor-pointer">
+                    <input type="checkbox" checked={selected.includes(person.id)} onChange={e => toggleRecipient(person.id, list, e.target.checked)} className="rounded border-slate-300 text-sky-600 focus:ring-sky-500" />
+                    <span className="min-w-0"><span className="block font-semibold text-slate-800">{person.rank} {person.first_name} {person.last_name}</span><span className="block text-slate-500 truncate">{person.cadet365_email}</span></span>
+                  </label>
+                ))}
+              </div>
+            </section>
+          );
+          return (
+            <div className="space-y-5">
+              <div><h2 className="text-lg font-bold text-slate-900 flex items-center gap-2"><Mail className="w-5 h-5 text-sky-600" />Send Email</h2><p className="text-xs text-slate-500 mt-1">Choose recipients from the full band roster. A person can be in To or CC, not both.</p></div>
+              <div className="grid grid-cols-1 xl:grid-cols-2 gap-4">
+                {renderRecipientList('To', 'to', toIds)}
+                {renderRecipientList('CC', 'cc', emailCcIds)}
+              </div>
+              <div className="bg-white rounded-xl border border-slate-200 p-4 space-y-3">
+                <div><label className="block text-xs font-semibold text-slate-700 mb-1">Subject</label><input value={emailSubject} onChange={e => setEmailSubject(e.target.value)} maxLength={200} className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" placeholder="Email subject" /></div>
+                <div><label className="block text-xs font-semibold text-slate-700 mb-1">Message</label><textarea value={emailMessage} onChange={e => setEmailMessage(e.target.value)} rows={8} maxLength={20000} className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" placeholder="Write your email..." /></div>
+                {emailStatus && <p className={`text-xs font-semibold ${emailStatus.success ? 'text-emerald-700' : 'text-rose-700'}`}>{emailStatus.message}</p>}
+                <div className="flex justify-end"><button type="button" disabled={emailSending} onClick={sendEmail} className="inline-flex items-center gap-2 rounded-xl bg-sky-600 hover:bg-sky-500 disabled:opacity-50 px-5 py-2.5 text-sm font-bold text-white"><Send className="w-4 h-4" />{emailSending ? 'Sending...' : 'Send Email'}</button></div>
+              </div>
+            </div>
+          );
+        })()}
 
         {role === 'admin' && adminTab === 'calendar' && (
           <SquadronCalendarView
