@@ -1,3 +1,5 @@
+import { connect } from 'cloudflare:sockets';
+
 const json = (body, status = 200) =>
   new Response(JSON.stringify(body), {
     status,
@@ -265,11 +267,97 @@ async function resetMemberPassword(request, env) {
   return json({ success: true });
 }
 
+
+async function sendGmailEmail(request, env) {
+  if (!env.SUPABASE_URL && !env.VITE_SUPABASE_URL) return json({ error: 'Supabase URL is not configured.' }, 500);
+  if (!env.SUPABASE_SERVICE_ROLE_KEY) return json({ error: 'Admin verification is not configured.' }, 500);
+  if (!env.GMAIL_ADDRESS || !env.GMAIL_APP_PASSWORD) return json({ error: 'Gmail sender settings are missing. Add GMAIL_ADDRESS and GMAIL_APP_PASSWORD as Worker secrets.' }, 500);
+  const authorization = request.headers.get('Authorization');
+  if (!authorization?.startsWith('Bearer ')) return json({ error: 'Authentication required.' }, 401);
+  let body;
+  try { body = await request.json(); } catch { return json({ error: 'Invalid request body.' }, 400); }
+  const to = Array.isArray(body?.to) ? body.to : [];
+  const cc = Array.isArray(body?.cc) ? body.cc : [];
+  const subject = String(body?.subject || '').trim();
+  const message = String(body?.message || '');
+  const validEmail = value => typeof value === 'string' && value.length <= 254 && /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(value);
+  if (to.length + cc.length < 1 || to.length + cc.length > 150 || [...to, ...cc].some(value => !validEmail(value))) return json({ error: 'Select between 1 and 150 valid email recipients.' }, 400);
+  const normalizedTo = to.map(value => value.trim().toLowerCase());
+  const normalizedCc = cc.map(value => value.trim().toLowerCase());
+  if (new Set([...normalizedTo, ...normalizedCc]).size !== normalizedTo.length + normalizedCc.length) return json({ error: 'An email address cannot appear in both To and CC or more than once.' }, 400);
+  if (!subject || subject.length > 200 || /[\r\n]/.test(subject)) return json({ error: 'Enter a valid subject (maximum 200 characters).' }, 400);
+  if (!message.trim() || message.length > 20000) return json({ error: 'Enter a message (maximum 20,000 characters).' }, 400);
+  const supabaseUrl = env.SUPABASE_URL || env.VITE_SUPABASE_URL;
+  const serviceHeaders = { apikey: env.SUPABASE_SERVICE_ROLE_KEY, Authorization: `Bearer ${env.SUPABASE_SERVICE_ROLE_KEY}` };
+  const callerResponse = await fetch(`${supabaseUrl}/auth/v1/user`, { headers: { apikey: env.SUPABASE_SERVICE_ROLE_KEY, Authorization: authorization } });
+  if (!callerResponse.ok) return json({ error: 'Invalid or expired session.' }, 401);
+  const caller = await callerResponse.json();
+  const profileResponse = await fetch(`${supabaseUrl}/rest/v1/profiles?id=eq.${encodeURIComponent(caller.id)}&select=role&limit=1`, { headers: serviceHeaders });
+  const callerProfiles = profileResponse.ok ? await profileResponse.json() : [];
+  if (callerProfiles[0]?.role !== 'admin') return json({ error: 'Unauthorized: Admin role required.' }, 403);
+  try {
+    const socket = connect({ hostname: 'smtp.gmail.com', port: 465 }, { secureTransport: 'on' });
+    await socket.opened;
+    const reader = socket.readable.getReader();
+    const writer = socket.writable.getWriter();
+    const decoder = new TextDecoder();
+    let buffer = '';
+    const readResponse = async () => {
+      while (true) {
+        const end = buffer.indexOf('\r\n');
+        if (end >= 0) {
+          const line = buffer.slice(0, end);
+          buffer = buffer.slice(end + 2);
+          if (/^\d{3} /.test(line)) return line;
+          continue;
+        }
+        const { value, done } = await reader.read();
+        if (done) throw new Error('Gmail closed the SMTP connection.');
+        buffer += decoder.decode(value, { stream: true });
+      }
+    };
+    const expect = async (codes) => {
+      let line;
+      do { line = await readResponse(); } while (/^\d{3}-/.test(line));
+      if (!codes.includes(Number(line.slice(0, 3)))) throw new Error(`Gmail SMTP error: ${line}`);
+    };
+    const command = async (line, codes) => { await writer.write(new TextEncoder().encode(line + '\r\n')); await expect(codes); };
+    await expect([220]);
+    await command('EHLO webpage.888band.workers.dev', [250]);
+    await command('AUTH LOGIN', [334]);
+    await command(btoa(env.GMAIL_ADDRESS), [334]);
+    await command(btoa(env.GMAIL_APP_PASSWORD.replace(/\s/g, '')), [235]);
+    await command(`MAIL FROM:<${env.GMAIL_ADDRESS}>`, [250]);
+    const recipients = [...normalizedTo, ...normalizedCc];
+    for (const recipient of recipients) await command(`RCPT TO:<${recipient}>`, [250, 251]);
+    await command('DATA', [354]);
+    const encodeHeader = value => `=?UTF-8?B?${btoa(unescape(encodeURIComponent(value)))}?=`;
+    const header = [
+      `From: 888 Avenger Squad Band <${env.GMAIL_ADDRESS}>`,
+      `To: ${normalizedTo.length ? normalizedTo.join(', ') : 'undisclosed-recipients:;'}`,
+      ...(normalizedCc.length ? [`Cc: ${normalizedCc.join(', ')}`] : []),
+      `Subject: ${encodeHeader(subject)}`,
+      'MIME-Version: 1.0',
+      'Content-Type: text/plain; charset=UTF-8',
+      'Content-Transfer-Encoding: 8bit',
+    ].join('\r\n');
+    const safeBody = message.replace(/\r?\n/g, '\r\n').split('\r\n').map(line => line.startsWith('.') ? '.' + line : line).join('\r\n');
+    const data = `${header}\r\n\r\n${safeBody}\r\n.\r\n`;
+    await writer.write(new TextEncoder().encode(data));
+    await expect([250]);
+    await command('QUIT', [221]);
+    writer.releaseLock(); reader.releaseLock(); socket.close();
+    return json({ success: true, sent: recipients.length });
+  } catch (error) {
+    return json({ error: error?.message || 'Gmail SMTP delivery failed.' }, 502);
+  }
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
 
-    if (url.pathname === '/api/admin/create-member') {
+    if (url.pathname === '/api/admin/send-email') {\n      if (request.method !== 'POST') return json({ error: 'Method not allowed.' }, 405);\n      return sendGmailEmail(request, env);\n    }\n\n    if (url.pathname === '/api/admin/create-member') {
       if (request.method !== 'POST') return json({ error: 'Method not allowed.' }, 405);
       return createMember(request, env);
     }
