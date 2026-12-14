@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo, useEffect, useRef } from 'react';
 import * as XLSX from 'xlsx';
 import {
   Music,
@@ -153,6 +153,7 @@ export const MinimalDashboard: React.FC<MinimalDashboardProps> = ({
   const [emailCcIds, setEmailCcIds] = useState<string[]>([]);
   const [emailSubject, setEmailSubject] = useState('');
   const [emailMessage, setEmailMessage] = useState('');
+  const emailEditorRef = useRef<HTMLDivElement>(null);
   const [emailSending, setEmailSending] = useState(false);
   const [emailToSearch, setEmailToSearch] = useState('');
   const [emailCcSearch, setEmailCcSearch] = useState('');
@@ -1674,7 +1675,7 @@ export const MinimalDashboard: React.FC<MinimalDashboardProps> = ({
             const to = recipients.filter(p => toIds.includes(p.id)).map(p => p.cadet365_email.trim());
             const cc = recipients.filter(p => emailCcIds.includes(p.id)).map(p => p.cadet365_email.trim());
             if (!to.length && !cc.length) { setEmailStatus({ success: false, message: 'Select at least one recipient in To or CC.' }); return; }
-            if (!emailSubject.trim() || !emailMessage.trim()) { setEmailStatus({ success: false, message: 'Enter both a subject and a message.' }); return; }
+            if (!emailSubject.trim() || !emailMessage.replace(/<[^>]*>/g, '').replace(/&nbsp;/g, ' ').trim()) { setEmailStatus({ success: false, message: 'Enter both a subject and a message.' }); return; }
             const supabase = getSupabaseClient();
             if (!supabase) { setEmailStatus({ success: false, message: 'Your authenticated session is unavailable. Please sign in again.' }); return; }
             setEmailSending(true); setEmailStatus(null);
@@ -1738,7 +1739,23 @@ export const MinimalDashboard: React.FC<MinimalDashboardProps> = ({
               </div>
               <div className="bg-white rounded-xl border border-slate-200 p-4 space-y-3">
                 <div><label className="block text-xs font-semibold text-slate-700 mb-1">Subject</label><input value={emailSubject} onChange={e => setEmailSubject(e.target.value)} maxLength={200} className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" placeholder="Email subject" /></div>
-                <div><label className="block text-xs font-semibold text-slate-700 mb-1">Message</label><textarea value={emailMessage} onChange={e => setEmailMessage(e.target.value)} rows={8} maxLength={20000} className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" placeholder="Write your email..." /></div>
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700 mb-1">Message</label>
+                  <div className="rounded-lg border border-slate-300 overflow-hidden">
+                    <div className="flex flex-wrap items-center gap-1 border-b border-slate-200 bg-slate-50 p-2">
+                      <button type="button" title="Bold" onMouseDown={e => e.preventDefault()} onClick={() => { emailEditorRef.current?.focus(); document.execCommand('bold'); }} className="rounded border bg-white px-2 py-1 text-sm font-bold">B</button>
+                      <button type="button" title="Italic" onMouseDown={e => e.preventDefault()} onClick={() => { emailEditorRef.current?.focus(); document.execCommand('italic'); }} className="rounded border bg-white px-2 py-1 text-sm italic">I</button>
+                      <button type="button" title="Underline" onMouseDown={e => e.preventDefault()} onClick={() => { emailEditorRef.current?.focus(); document.execCommand('underline'); }} className="rounded border bg-white px-2 py-1 text-sm underline">U</button>
+                      <button type="button" title="Strikethrough" onMouseDown={e => e.preventDefault()} onClick={() => { emailEditorRef.current?.focus(); document.execCommand('strikeThrough'); }} className="rounded border bg-white px-2 py-1 text-sm line-through">S</button>
+                      <span className="mx-1 h-6 border-l border-slate-300" />
+                      <label className="flex items-center gap-1 text-xs text-slate-600">Colour <input aria-label="Font colour" type="color" defaultValue="#1e293b" onChange={e => { emailEditorRef.current?.focus(); document.execCommand('foreColor', false, e.target.value); }} className="h-7 w-8 cursor-pointer" /></label>
+                      <select aria-label="Font" defaultValue="Arial" onChange={e => { emailEditorRef.current?.focus(); document.execCommand('fontName', false, e.target.value); }} className="rounded border border-slate-300 bg-white px-2 py-1 text-xs"><option value="Arial">Arial</option><option value="Georgia">Georgia</option><option value="Verdana">Verdana</option><option value="Tahoma">Tahoma</option><option value="Times New Roman">Times New Roman</option><option value="Courier New">Courier New</option></select>
+                      <select aria-label="Text size" defaultValue="3" onChange={e => { emailEditorRef.current?.focus(); document.execCommand('fontSize', false, e.target.value); }} className="rounded border border-slate-300 bg-white px-2 py-1 text-xs"><option value="1">Very small</option><option value="2">Small</option><option value="3">Normal</option><option value="4">Large</option><option value="5">Very large</option><option value="6">Huge</option><option value="7">Maximum</option></select>
+                    </div>
+                    <div ref={emailEditorRef} contentEditable suppressContentEditableWarning onInput={e => setEmailMessage(e.currentTarget.innerHTML)} className="min-h-[200px] max-h-[420px] overflow-y-auto p-3 text-sm text-slate-800 focus:outline-none" />
+                  </div>
+                  <p className="mt-1 text-[11px] text-slate-500">Select text, then choose a formatting button, colour, font, or size.</p>
+                </div>
                 {emailStatus && <p className={`text-xs font-semibold ${emailStatus.success ? 'text-emerald-700' : 'text-rose-700'}`}>{emailStatus.message}</p>}
                 <div className="flex justify-end"><button type="button" disabled={emailSending} onClick={requestSendEmail} className="inline-flex items-center gap-2 rounded-xl bg-sky-600 hover:bg-sky-500 disabled:opacity-50 px-5 py-2.5 text-sm font-bold text-white"><Send className="w-4 h-4" />{emailSending ? 'Sending...' : 'Send Email'}</button></div>
               </div>
@@ -1748,7 +1765,7 @@ export const MinimalDashboard: React.FC<MinimalDashboardProps> = ({
                     <div><h3 id="email-confirm-title" className="text-lg font-bold text-slate-900">Confirm email</h3><p className="text-sm text-slate-600 mt-1">You are about to send this email to {toIds.length + emailCcIds.length} recipient(s).</p></div>
                     <div className="rounded-lg bg-slate-50 p-3 space-y-2 text-sm"><p><strong>To ({toIds.length}):</strong> {recipients.filter(p => toIds.includes(p.id)).map(p => `${p.first_name} ${p.last_name}`).join(', ') || 'None'}</p><p><strong>CC ({emailCcIds.length}):</strong> {recipients.filter(p => emailCcIds.includes(p.id)).map(p => `${p.first_name} ${p.last_name}`).join(', ') || 'None'}</p></div>
                     <div><p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Subject</p><p className="text-sm text-slate-900 break-words">{emailSubject}</p></div>
-                    <div><p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Message</p><p className="text-sm text-slate-700 whitespace-pre-wrap break-words">{emailMessage}</p></div>
+                    <div><p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Message</p><p className="text-sm text-slate-700 whitespace-pre-wrap break-words">{emailMessage.replace(/<[^>]*>/g, ` `).replace(/&nbsp;/g, ` `).trim()}</p></div>
                     <div className="flex justify-end gap-2"><button type="button" disabled={emailSending} onClick={() => setEmailConfirmOpen(false)} className="rounded-xl border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700">Cancel</button><button type="button" disabled={emailSending} onClick={sendEmailNow} className="rounded-xl bg-sky-600 px-4 py-2 text-sm font-bold text-white disabled:opacity-50">{emailSending ? 'Sending...' : 'Confirm & Send'}</button></div>
                   </div>
                 </div>
