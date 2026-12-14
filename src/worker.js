@@ -286,7 +286,7 @@ async function sendGmailEmail(request, env) {
   const normalizedCc = cc.map(value => value.trim().toLowerCase());
   if (new Set([...normalizedTo, ...normalizedCc]).size !== normalizedTo.length + normalizedCc.length) return json({ error: 'An email address cannot appear in both To and CC or more than once.' }, 400);
   if (!subject || subject.length > 200 || /[\r\n]/.test(subject)) return json({ error: 'Enter a valid subject (maximum 200 characters).' }, 400);
-  if (!message.trim() || message.length > 20000) return json({ error: 'Enter a message (maximum 20,000 characters).' }, 400);
+  if (!message.replace(/<[^>]*>/g, '').replace(/&nbsp;/g, ' ').trim() || message.length > 40000) return json({ error: 'Enter a message (maximum 40,000 characters).' }, 400);
   const supabaseUrl = env.SUPABASE_URL || env.VITE_SUPABASE_URL;
   const serviceHeaders = { apikey: env.SUPABASE_SERVICE_ROLE_KEY, Authorization: `Bearer ${env.SUPABASE_SERVICE_ROLE_KEY}` };
   const callerResponse = await fetch(`${supabaseUrl}/auth/v1/user`, { headers: { apikey: env.SUPABASE_SERVICE_ROLE_KEY, Authorization: authorization } });
@@ -332,16 +332,30 @@ async function sendGmailEmail(request, env) {
     for (const recipient of recipients) await command(`RCPT TO:<${recipient}>`, [250, 251]);
     await command('DATA', [354]);
     const encodeHeader = value => `=?UTF-8?B?${btoa(unescape(encodeURIComponent(value)))}?=`;
+    const safeHtml = message
+      .replace(/<!--[\s\S]*?-->/g, '')
+      .replace(/<(script|style|iframe|object|embed|form|input|button)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, '')
+      .replace(/<(script|style|iframe|object|embed|form|input|button)\b[^>]*\/?\s*>/gi, '')
+      .replace(/\s(on[a-z]+|src|href|contenteditable|id|class)\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, '')
+      .replace(/\sstyle\s*=\s*("([^"]*)"|'([^']*)')/gi, (_match, _all, doubleStyle, singleStyle) => {
+        const style = doubleStyle ?? singleStyle ?? '';
+        const allowed = style.split(';').map(rule => rule.trim()).filter(rule => /^(font-family|font-size|color|background-color|font-weight|font-style|text-decoration|text-align)\s*:/i.test(rule) && !/url\s*\(|expression|[<>]/i.test(rule));
+        return allowed.length ? ' style="' + allowed.join('; ') + '"' : '';
+      })
+      .replace(/<(\/?)([a-z0-9]+)([^>]*)>/gi, (_tag, slash, name, attrs) => {
+        const allowedTags = ['p','div','br','strong','b','em','i','u','s','strike','del','span','font','h1','h2','h3','ul','ol','li','blockquote'];
+        return allowedTags.includes(name.toLowerCase()) ? '<' + slash + name.toLowerCase() + (slash ? '' : attrs) + '>' : '';
+      });
     const header = [
       `From: 888 Avenger Squad Band <${env.GMAIL_ADDRESS}>`,
       `To: ${normalizedTo.length ? normalizedTo.join(', ') : 'undisclosed-recipients:;'}`,
       ...(normalizedCc.length ? [`Cc: ${normalizedCc.join(', ')}`] : []),
       `Subject: ${encodeHeader(subject)}`,
       'MIME-Version: 1.0',
-      'Content-Type: text/plain; charset=UTF-8',
+      'Content-Type: text/html; charset=UTF-8',
       'Content-Transfer-Encoding: 8bit',
     ].join('\r\n');
-    const safeBody = message.replace(/\r?\n/g, '\r\n').split('\r\n').map(line => line.startsWith('.') ? '.' + line : line).join('\r\n');
+    const safeBody = safeHtml.replace(/\r?\n/g, '\r\n').split('\r\n').map(line => line.startsWith('.') ? '.' + line : line).join('\r\n');
     const data = `${header}\r\n\r\n${safeBody}\r\n.\r\n`;
     await writer.write(new TextEncoder().encode(data));
     await expect([250]);
