@@ -29,23 +29,23 @@ const SQUADRON_PHOTOS: SquadronPhoto[] = [
   {
     id: 'acr',
     title: 'Annual Ceremonial Review (ACR)',
-    caption: '888 Avenger Royal Canadian Air Cadet Squadron on parade during the Annual Ceremonial Review in Vancouver, BC.',
+    caption: 'Phantom Flight on parade during the Annual Ceremonial Review in .',
     src: '/images/squadron_acr.jpg',
-    sourceUrl: 'http://888aircadets.ca/',
+    sourceUrl: 'http:///',
   },
   {
     id: 'parade',
     title: 'Squadron Parade March',
-    caption: 'Cadets marching with the official 888 Avenger Royal Canadian Air Cadet Squadron banner.',
+    caption: 'Cadets marching with the official Phantom Flight banner.',
     src: '/images/squadron_parade.jpg',
-    sourceUrl: 'http://888aircadets.ca/',
+    sourceUrl: 'http:///',
   },
   {
     id: 'activity',
     title: 'Cadet Training & Teamwork',
     caption: 'Squadron cadets participating in leadership training and community band activities.',
     src: '/images/cadets_activity.jpg',
-    sourceUrl: 'http://888aircadets.ca/',
+    sourceUrl: 'http:///',
   },
 ];
 
@@ -68,19 +68,19 @@ export const SplashPage: React.FC<SplashPageProps> = ({
                 Avenger Squadron
               </span>
               <span className="text-[11px] text-sky-600 font-mono font-medium block">
-                Phantom Flight · Vancouver, BC
+                Phantom Flight · 
               </span>
             </div>
           </div>
 
           <div className="flex items-center gap-3">
             <a
-              href="http://888aircadets.ca/"
+              href="http:///"
               target="_blank"
               rel="noreferrer"
               className="hidden sm:inline-flex items-center gap-1 text-xs text-slate-500 hover:text-sky-600 font-medium transition-colors mr-1"
             >
-              <span>888aircadets.ca</span>
+              <span></span>
               <ExternalLink className="w-3 h-3 text-slate-400" />
             </a>
 
@@ -135,12 +135,12 @@ export const SplashPage: React.FC<SplashPageProps> = ({
           </button>
 
           <a
-            href="http://888aircadets.ca/"
+            href="http:///"
             target="_blank"
             rel="noreferrer"
             className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-white hover:bg-sky-50 text-slate-700 border border-sky-200 font-semibold text-sm transition-colors shadow-sm"
           >
-            <span>Visit 888aircadets.ca</span>
+            <span>Visit </span>
             <ExternalLink className="w-3.5 h-3.5 text-sky-500" />
           </a>
         </div>
@@ -153,10 +153,10 @@ export const SplashPage: React.FC<SplashPageProps> = ({
               <div className="flex items-center gap-2">
                 <div className="w-2.5 h-2.5 rounded-full bg-sky-500 animate-pulse" />
                 <span className="text-xs font-semibold text-slate-800 tracking-wide font-heading">
-                  888 Avenger Squadron in Action
+                  Phantom Flight in Action
                 </span>
                 <span className="text-[10px] font-mono text-sky-700 bg-sky-100/70 px-2 py-0.5 rounded-full font-medium">
-                  from 888aircadets.ca
+                  from 
                 </span>
               </div>
 
@@ -178,7 +178,7 @@ export const SplashPage: React.FC<SplashPageProps> = ({
               </div>
             </div>
 
-            {/* Photo Display with High-Res Image from 888aircadets.ca */}
+            {/* Photo Display with High-Res Image from  */}
             <div className="relative aspect-[16/9] sm:aspect-[21/9] w-full bg-slate-900 overflow-hidden group">
               <img
                 src={activePhoto.src}
@@ -206,7 +206,7 @@ export const SplashPage: React.FC<SplashPageProps> = ({
                   rel="noreferrer"
                   className="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/90 hover:bg-white text-slate-900 text-xs font-semibold backdrop-blur-md transition-all shadow"
                 >
-                  <span>888aircadets.ca</span>
+                  <span></span>
                   <ExternalLink className="w-3 h-3 text-sky-600" />
                 </a>
               </div>
@@ -227,7 +227,7 @@ export const SplashPage: React.FC<SplashPageProps> = ({
             </p>
             <div className="mt-4 pt-3 border-t border-sky-50 text-[11px] text-slate-600 font-mono flex items-center gap-1.5">
               <MapPin className="w-3.5 h-3.5 text-sky-500 shrink-0" />
-              <span>Walter Moberly School · Vancouver</span>
+              <span> · Vancouver</span>
             </div>
           </div>
 
@@ -267,18 +267,18 @@ export const SplashPage: React.FC<SplashPageProps> = ({
       <footer className="w-full bg-white border-t border-sky-100 py-6 px-4 text-center text-xs text-slate-500">
         <div className="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
           <p>
-            888 Avenger Royal Canadian Air Cadet Squadron Band · Vancouver, BC
+            Phantom Flight · 
           </p>
           <div className="flex items-center gap-4 text-[11px] text-slate-400">
-            <span>Walter Moberly Elementary · 1000 E 59th Ave</span>
+            <span> · 1000 E 59th Ave</span>
             <span>·</span>
             <a
-              href="http://888aircadets.ca/"
+              href="http:///"
               target="_blank"
               rel="noreferrer"
               className="text-sky-600 hover:underline"
             >
-              888aircadets.ca
+              
             </a>
           </div>
         </div>
