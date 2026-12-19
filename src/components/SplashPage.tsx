@@ -64,8 +64,8 @@ export const SplashPage: React.FC<SplashPageProps> = ({
             <SquadronCrest size="sm" />
             <div>
               <span className="font-heading font-black text-sm tracking-tight text-slate-900 block leading-tight">
-                <span className="text-sky-600 font-black mr-1 font-squadron-num">888</span>
-                Avenger Squadron
+                <span className="text-sky-600 font-black mr-1 font-squadron-num"></span>
+                Phantom Flight
               </span>
               <span className="text-[11px] text-sky-600 font-mono font-medium block">
                 Phantom Flight · 
@@ -111,10 +111,10 @@ export const SplashPage: React.FC<SplashPageProps> = ({
         {/* Main Title with Dedicated High-Impact Squadron Typography */}
         <h1 className="font-heading text-4xl sm:text-6xl font-black text-slate-900 tracking-tight leading-tight max-w-3xl">
           <span className="font-squadron-num text-sky-600 font-black tracking-tight inline-block mr-2 sm:mr-3">
-            888
+            
           </span>
           <span className="text-slate-900 font-extrabold tracking-tight">
-            Avenger Squadron Band
+            Phantom Flight Band
           </span>
         </h1>
 
@@ -145,7 +145,7 @@ export const SplashPage: React.FC<SplashPageProps> = ({
           </a>
         </div>
 
-        {/* Featured Image from 888's Official Website */}
+        {/* Featured Image from 's Official Website */}
         <div className="mt-12 w-full max-w-4xl text-left">
           <div className="bg-white rounded-3xl border border-sky-100 shadow-sm overflow-hidden">
             {/* Top Bar for Image Showcase */}
