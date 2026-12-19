@@ -161,7 +161,7 @@ export const AddMemberModal: React.FC<AddMemberModalProps> = ({ isOpen, onClose 
           </div>
 
           <div>
-            <label className="block font-medium text-slate-700 mb-1">Cadet365 / Defense Email *</label>
+            <label className="block font-medium text-slate-700 mb-1">Account Email *</label>
             <input
               type="email"
               required
