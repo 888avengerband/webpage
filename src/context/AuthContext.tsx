@@ -140,7 +140,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setIsLoading(false);
     return {
       success: false,
-      error: `Cadet365 email '${email}' not found.`,
+      error: `Account email '${email}' not found.`,
     };
   };
 
