@@ -1,6 +1,6 @@
-# 888 Avenger RCACS Band Portal
+# Phantom Flight Portal
 
-Official web application and secure sheet music repository for the **888 Avenger Royal Canadian Air Cadet Squadron (RCACS) Band**, based in Vancouver, British Columbia (meeting at Walter Moberly Elementary School, 1000 East 59th Avenue, Vancouver, BC V5X 1Y7).
+Official web application and secure sheet music repository for the **Phantom Flight**, based in Vancouver, British Columbia (meeting at ).
 
 ---
 
@@ -88,13 +88,13 @@ WHERE cadet365_email = 'officer-email@example.com';
    ```bash
    git init
    git add .
-   git commit -m "Initial commit for 888 Avenger RCACS Band Portal"
-   git remote add origin https://github.com/your-org/888-avenger-band.git
+   git commit -m "Initial commit for Phantom Flight Portal"
+   git remote add origin https://github.com/your-org/phantom-flight.git
    git push -u origin main
    ```
 2. In the [Cloudflare Dashboard](https://dash.cloudflare.com/):
    - Navigate to **Workers & Pages** → **Create application** → **Pages** → **Connect to Git**.
-   - Select the `888-avenger-band` repository.
+   - Select the `phantom-flight` repository.
 3. Configure Build Settings:
    - **Framework preset:** `Vite`
    - **Build command:** `npm run build`
@@ -108,7 +108,7 @@ WHERE cadet365_email = 'officer-email@example.com';
 1. Install Wrangler globally or run via npx:
    ```bash
    npm run build
-   npx wrangler pages deploy dist --project-name=888-avenger-band
+   npx wrangler pages deploy dist --project-name=phantom-flight
    ```
 2. Follow prompts to authenticate and publish the site.
 
@@ -117,6 +117,6 @@ WHERE cadet365_email = 'officer-email@example.com';
 ## 🛡️ Squadron Motto
 
 **Audax et Celer** — *Bold and Swift*  
-888 Avenger Royal Canadian Air Cadet Squadron Band  
+Phantom Flight  
 Walter Moberly Elementary School · 1000 East 59th Ave, Vancouver, BC V5X 1Y7, Canada  
-Official Squadron Website: [888aircadets.ca](http://888aircadets.ca/)
+
