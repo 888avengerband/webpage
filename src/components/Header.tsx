@@ -35,18 +35,18 @@ export const Header: React.FC<HeaderProps> = ({
 
   return (
     <header className="sticky top-0 z-40 w-full shadow-2xl">
-      {/* Top Cadet Info Ribbon (matching 888aircadets.ca top-bar) */}
+      {/* Top Cadet Info Ribbon (matching Phantom Flight top-bar) */}
       <div className="bg-[#051021] border-b border-blue-900/40 text-[11px] text-slate-300 py-1.5 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-4 flex-wrap">
             <span className="flex items-center gap-1.5 text-amber-300 font-mono font-bold tracking-wide">
               <span className="inline-block w-2 h-2 rounded-full bg-red-600 shadow-sm mr-0.5"></span>
-              888 AVENGER RCACS · ROYAL CANADIAN AIR CADETS
+              PHANTOM FLIGHT
             </span>
             <span className="hidden md:inline text-blue-900">|</span>
             <span className="hidden md:flex items-center gap-1.5 text-slate-300">
               <MapPin className="w-3 h-3 text-amber-400 shrink-0" />
-              <span>Walter Moberly Elementary · 1000 E 59th Ave, Vancouver, BC V5X 1Y7</span>
+              <span> · 1000 E 59th Ave,  V5X 1Y7</span>
             </span>
           </div>
 
@@ -57,12 +57,12 @@ export const Header: React.FC<HeaderProps> = ({
             </span>
             <span className="text-blue-900 hidden sm:inline">|</span>
             <a
-              href="http://888aircadets.ca/"
+              href="http://Phantom Flight/"
               target="_blank"
               rel="noreferrer"
               className="text-amber-300 hover:text-amber-200 font-mono inline-flex items-center gap-1 font-bold transition-colors"
             >
-              <span>888aircadets.ca</span>
+              <span>Phantom Flight</span>
               <ExternalLink className="w-2.5 h-2.5" />
             </a>
           </div>
@@ -83,11 +83,10 @@ export const Header: React.FC<HeaderProps> = ({
               </div>
               <div>
                 <span className="font-heading text-lg font-black tracking-tight text-white group-hover:text-amber-300 transition-colors whitespace-nowrap block leading-tight">
-                  <span className="font-squadron-num text-amber-300 font-black mr-1">888</span>
                   Avenger Squadron
                 </span>
                 <span className="text-[11px] text-amber-300 font-mono tracking-wider uppercase font-semibold block">
-                  Phantom Flight · Vancouver, BC
+                  Phantom Flight · 
                 </span>
               </div>
             </button>
