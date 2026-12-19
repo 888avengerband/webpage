@@ -338,3 +338,33 @@ CREATE POLICY "Admins can delete MRO PDFs"
 ON storage.objects
 FOR DELETE TO authenticated
 USING (bucket_id = 'mros' AND public.is_admin());
+
+-- ==============================================================================
+-- 9. STAFF DIRECTORY (visible to all authenticated users; editable by admins)
+-- ==============================================================================
+CREATE TABLE IF NOT EXISTS public.staff_directory (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  title TEXT NOT NULL,
+  name TEXT NOT NULL,
+  rank TEXT NOT NULL,
+  sort_order INTEGER NOT NULL DEFAULT 0,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT timezone('utc'::text, now())
+);
+
+CREATE INDEX IF NOT EXISTS idx_staff_directory_sort_order
+  ON public.staff_directory(sort_order, created_at);
+
+ALTER TABLE public.staff_directory ENABLE ROW LEVEL SECURITY;
+
+DROP POLICY IF EXISTS "Authenticated users can view staff directory" ON public.staff_directory;
+CREATE POLICY "Authenticated users can view staff directory"
+ON public.staff_directory
+FOR SELECT TO authenticated
+USING (true);
+
+DROP POLICY IF EXISTS "Admins can manage staff directory" ON public.staff_directory;
+CREATE POLICY "Admins can manage staff directory"
+ON public.staff_directory
+FOR ALL TO authenticated
+USING (public.is_admin())
+WITH CHECK (public.is_admin());
