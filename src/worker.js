@@ -358,7 +358,7 @@ async function sendGmailEmail(request, env) {
         return '<' + name.toLowerCase() + cleanAttrs + '>';
       });
     const header = [
-      `From: 888 Avenger Squad Band <${env.GMAIL_ADDRESS}>`,
+      `From: Phantom Flight <${env.GMAIL_ADDRESS}>`,
       `To: ${normalizedTo.length ? normalizedTo.join(', ') : 'undisclosed-recipients:;'}`,
       ...(normalizedCc.length ? [`Cc: ${normalizedCc.join(', ')}`] : []),
       `Subject: ${encodeHeader(subject)}`,
