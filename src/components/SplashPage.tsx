@@ -15,7 +15,7 @@ interface SplashPageProps {
 
 export const SplashPage: React.FC<SplashPageProps> = ({ onGoToLogin }) => {
   return (
-    <div className="min-h-screen bg-[#d9efff] text-slate-900 flex flex-col font-body [&_.text-white]:!text-[#102a43]">
+    <div id="top" className="min-h-screen bg-[#d9efff] text-slate-900 flex flex-col font-body [&_.text-white]:!text-[#102a43]">
       <header className="w-full bg-[#c5e5fa]/90 backdrop-blur-xl border-b border-sky-300/60 sticky top-0 z-30">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
           <div className="flex items-center">
@@ -96,8 +96,50 @@ export const SplashPage: React.FC<SplashPageProps> = ({ onGoToLogin }) => {
         </div>
       </div></main>
 
-      <footer className="w-full bg-[#b9def7] border-t border-sky-300/60 py-6 px-4 text-center text-xs text-slate-700">
-        Phantom Flight
+      <footer className="w-full bg-[#b9def7] border-t border-sky-300/60 text-[#102a43]">
+        <div className="h-1 w-full bg-gradient-to-r from-transparent via-amber-400 to-transparent" />
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-9 sm:py-11">
+          <div className="grid grid-cols-1 md:grid-cols-[1.4fr_1fr] gap-8 md:gap-12">
+            <div>
+              <div className="flex items-center">
+                <SquadronCrest size="lg" />
+              </div>
+              <p className="mt-3 max-w-md text-sm leading-relaxed text-[#365570]">
+                Excellence through music, teamwork and dedication.
+              </p>
+            </div>
+
+            <div>
+              <h2 className="text-xs font-extrabold tracking-[0.16em] text-[#102a43] uppercase">
+                Policies & Information
+              </h2>
+              <div className="mt-4 grid grid-cols-2 gap-x-5 gap-y-3 text-sm text-[#365570]">
+                <a href="/privacy" className="hover:text-[#102a43] hover:underline underline-offset-4 transition-colors">Privacy Policy</a>
+                <a href="/terms" className="hover:text-[#102a43] hover:underline underline-offset-4 transition-colors">Terms of Use</a>
+                <a href="/accessibility" className="hover:text-[#102a43] hover:underline underline-offset-4 transition-colors">Accessibility Statement</a>
+                <a href="/disclaimer" className="hover:text-[#102a43] hover:underline underline-offset-4 transition-colors">Website Disclaimer</a>
+              </div>
+            </div>
+          </div>
+
+          <div className="mt-8 pt-5 border-t border-sky-400/50 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+            <div className="space-y-1.5 text-[11px] leading-relaxed text-[#365570]">
+              <p>© {new Date().getFullYear()} Phantom Flight. All rights reserved.</p>
+              <p>Portal Version 1.0.0 <span className="mx-1.5 text-[#789bb8]">·</span> Last updated December 19, 2026</p>
+              <p className="inline-flex items-center gap-1.5">
+                <span className="h-2 w-2 rounded-full bg-emerald-500" />
+                Website status: Online
+              </p>
+            </div>
+            <a
+              href="#top"
+              className="inline-flex items-center gap-2 self-start sm:self-auto text-xs font-bold text-[#102a43] hover:text-[#365570] transition-colors"
+            >
+              Back to top
+              <span aria-hidden="true">↑</span>
+            </a>
+          </div>
+        </div>
       </footer>
     </div>
   );
