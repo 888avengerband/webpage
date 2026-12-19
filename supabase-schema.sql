@@ -1,5 +1,5 @@
 -- ==============================================================================
--- 888 AVENGER ROYAL CANADIAN AIR CADET SQUADRON (RCACS) BAND
+-- PHANTOM FLIGHT BAND
 -- COMPLETE SUPABASE DATABASE SETUP & MIGRATION SCRIPT
 -- ==============================================================================
 -- Dual Role: Admin (Band Officers & Band Seniors) vs Member (Cadet Musicians)
