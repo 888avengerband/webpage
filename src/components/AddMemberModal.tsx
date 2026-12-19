@@ -171,7 +171,7 @@ export const AddMemberModal: React.FC<AddMemberModalProps> = ({ isOpen, onClose 
               className="w-full px-3 py-2 font-mono bg-white border border-slate-300 rounded-xl text-slate-900 focus:outline-none focus:border-sky-500"
             />
             <p className="text-[10px] text-slate-400 mt-1">
-              Format: <span className="font-mono text-sky-600">JSmith123@cdt.cadets.gc.ca</span> for cadets · <span className="font-mono text-sky-600">john.smith@cadets.gc.ca</span> for officers, CI
+              Enter the email address this member will use to sign in.
             </p>
           </div>
 
