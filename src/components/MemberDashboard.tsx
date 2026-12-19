@@ -130,7 +130,7 @@ export const MemberDashboard: React.FC = () => {
                 {profile.first_name} {profile.last_name}
               </h1>
               <p className="text-xs text-slate-200 mt-0.5">
-                Instruments: <strong className="text-amber-300 font-semibold">{profile.instrument}</strong> · 888 Avenger Squadron Band (Vancouver, BC)
+                Instruments: <strong className="text-amber-300 font-semibold">{profile.instrument}</strong> · Phantom Flight ()
               </p>
             </div>
           </div>
