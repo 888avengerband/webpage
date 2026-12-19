@@ -55,7 +55,7 @@ const [currentMonth, setCurrentMonth] = useState<number>(todayMonth);
   const [date, setDate] = useState(() => todayDateString);;
   const [startTime, setStartTime] = useState('18:30');
   const [endTime, setEndTime] = useState('21:00');
-  const [location, setLocation] = useState('Walter Moberly Elementary Gym');
+  const [location, setLocation] = useState(' Gym');
   const [dressCode, setDressCode] = useState('Appropriate Civilian Clothing');
   const [notes, setNotes] = useState('N/A');
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -107,7 +107,7 @@ const [currentMonth, setCurrentMonth] = useState<number>(todayMonth);
       setEventType('rehearsal');
       setStartTime('18:30');
       setEndTime('21:00');
-      setLocation('Walter Moberly Elementary Gym');
+      setLocation(' Gym');
       setDressCode('Appropriate Civilian Clothing');
       setNotes('N/A');
     } else if (preset === 'parade') {
@@ -115,7 +115,7 @@ const [currentMonth, setCurrentMonth] = useState<number>(todayMonth);
       setEventType('parade');
       setStartTime('18:30');
       setEndTime('21:15');
-      setLocation('Walter Moberly Elementary Gym');
+      setLocation(' Gym');
       setDressCode('C1 Full Dress Uniform / C5 Field Training Uniform');
       setNotes('N/A');
     } else if (preset === 'clinic') {
@@ -189,9 +189,9 @@ const [currentMonth, setCurrentMonth] = useState<number>(todayMonth);
     const icsContent = [
       'BEGIN:VCALENDAR',
       'VERSION:2.0',
-      'PRODID:-//888 Avenger Squadron Band//EN',
+      'PRODID:-//Phantom Flight//EN',
       'BEGIN:VEVENT',
-      `SUMMARY:888 Avenger - ${event.title}`,
+      `SUMMARY:Phantom Flight - ${event.title}`,
       `DESCRIPTION:${(event.notes || '') + (event.dress_code ? ' | Dress: ' + event.dress_code : '')}`,
       `LOCATION:${event.location}`,
       `DTSTART:${startStr}`,
@@ -240,7 +240,7 @@ const [currentMonth, setCurrentMonth] = useState<number>(todayMonth);
               </div>
               <div>
                 <h2 className="text-base font-bold text-slate-900 font-heading">
-                  888 Avenger Squadron & Band Calendar
+                  Phantom Flight & Band Calendar
                 </h2>
                 <p className="text-xs text-slate-500">
                   Official Rehearsals (18:30–21:00), Squadron Parades (18:30–21:15), Ceremonials & Masterclasses
@@ -283,7 +283,7 @@ const [currentMonth, setCurrentMonth] = useState<number>(todayMonth);
             <span className="w-2.5 h-2.5 rounded-full bg-amber-500 shrink-0" />
             <div>
               <span className="font-bold text-slate-800 block">Location:</span>
-              <span className="text-slate-600 text-[11px] truncate">Walter Moberly Elementary School Gym</span>
+              <span className="text-slate-600 text-[11px] truncate"> Gym</span>
             </div>
           </div>
         </div>
