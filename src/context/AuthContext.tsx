@@ -204,7 +204,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       first_name: data.first_name || 'Cadet',
       last_name: data.last_name || 'Member',
       rank: data.rank || 'Cdt',
-      cadet365_email: data.email || `cadet.${Date.now()}@cadets365.ca`,
+      cadet365_email: data.email || `member.${Date.now()}@example.com`,
       instrument: data.instrument || 'Clarinet 1',
       role: data.role || 'member',
       phone: data.phone || null,
