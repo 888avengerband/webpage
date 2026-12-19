@@ -161,7 +161,7 @@ export const MemberDashboard: React.FC = () => {
         {/* Sub-Navigation Tabs */}
         <div className="mt-6 pt-4 border-t border-blue-900/80 flex flex-wrap gap-2">
           {[
-            { id: 'music', label: 'My Sheet Music Locker', icon: Music, badge: myAssignedMusic.length },
+            { id: 'music', label: 'My Band Portal', icon: Music, badge: myAssignedMusic.length },
             { id: 'attendance', label: 'My Attendance Log', icon: Calendar, badge: `${attendanceStats.rate}%` },
             { id: 'absence', label: 'Excused Absence Form', icon: Clock, badge: visibleExcusedAbsences.length },
             { id: 'profile', label: 'My Cadet Profile', icon: User },
@@ -204,7 +204,7 @@ export const MemberDashboard: React.FC = () => {
             <div>
               <h2 className="text-lg font-bold text-white flex items-center gap-2">
                 <Music className="w-5 h-5 text-amber-400" />
-                <span>Assigned Music Locker</span>
+                <span>Assigned Band Music</span>
               </h2>
               <p className="text-xs text-slate-400 mt-0.5">
                 Authorized parts for {profile.rank} {profile.last_name} ({profile.instrument})
