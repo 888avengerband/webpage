@@ -83,7 +83,7 @@ export const Header: React.FC<HeaderProps> = ({
               </div>
               <div>
                 <span className="font-heading text-lg font-black tracking-tight text-white group-hover:text-amber-300 transition-colors whitespace-nowrap block leading-tight">
-                  Avenger Squadron
+                  Phantom Flight
                 </span>
                 <span className="text-[11px] text-amber-300 font-mono tracking-wider uppercase font-semibold block">
                   Phantom Flight · 
