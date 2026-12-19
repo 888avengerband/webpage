@@ -649,7 +649,7 @@ export const MinimalDashboard: React.FC<MinimalDashboardProps> = ({
             <SquadronCrest size="sm" />
             <div>
               <span className="font-heading font-black text-sm text-slate-900 leading-tight block">
-                Avenger Band
+                Phantom Flight
               </span>
               <span className="text-[11px] text-sky-600 font-mono font-medium block">
                 Phantom Flight · 
@@ -719,7 +719,7 @@ export const MinimalDashboard: React.FC<MinimalDashboardProps> = ({
           <button type="button" aria-label="Close navigation menu" onClick={() => setIsMobileNavOpen(false)} className="absolute inset-0 bg-slate-950/50" />
           <aside className="absolute inset-y-0 left-0 w-[min(82vw,320px)] bg-white shadow-2xl flex flex-col animate-in slide-in-from-left duration-200">
             <div className="h-16 px-4 flex items-center justify-between border-b border-slate-200">
-              <div className="flex items-center gap-2"><SquadronCrest size="sm" /><span className="font-heading font-black text-sm text-slate-900">Avenger Band</span></div>
+              <div className="flex items-center gap-2"><SquadronCrest size="sm" /><span className="font-heading font-black text-sm text-slate-900">Phantom Flight</span></div>
               <button type="button" onClick={() => setIsMobileNavOpen(false)} aria-label="Close navigation menu" className="p-2 rounded-lg text-slate-500 hover:bg-slate-100"><X className="w-5 h-5" /></button>
             </div>
             <nav className="p-3 space-y-1 overflow-y-auto">
