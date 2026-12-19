@@ -651,9 +651,6 @@ export const MinimalDashboard: React.FC<MinimalDashboardProps> = ({
               <span className="font-heading font-black text-sm text-slate-900 leading-tight block">
                 Phantom Flight
               </span>
-              <span className="text-[11px] text-sky-600 font-mono font-medium block">
-                Phantom Flight · 
-              </span>
             </div>
           </div>
 
