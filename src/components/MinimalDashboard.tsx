@@ -764,7 +764,7 @@ export const MinimalDashboard: React.FC<MinimalDashboardProps> = ({
               Welcome, {profile.rank} {profile.first_name} {profile.last_name}
             </h1>
             <p className="text-xs text-slate-500 mt-0.5">
-              Phantom Flight · , Vancouver
+              Phantom Flight
             </p>
           </div>
 
