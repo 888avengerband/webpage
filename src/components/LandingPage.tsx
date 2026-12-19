@@ -54,19 +54,18 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               {/* Unit Header Badge */}
               <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#06142A] border border-amber-400/60 text-amber-300 text-xs font-mono font-bold shadow-md">
                 <span className="w-2.5 h-2.5 rounded-full bg-red-600 animate-pulse"></span>
-                <span>888 AVENGER RCACS · SOUTH VANCOUVER, BRITISH COLUMBIA</span>
+                <span>PHANTOM FLIGHT</span>
               </div>
 
               <h1
                 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white leading-tight drop-shadow-sm"
                 style={{ textWrap: 'balance' }}
               >
-                <span className="font-squadron-num text-amber-300 mr-2">888</span>
                 Avenger Squadron Band Portal
               </h1>
 
               <p className="text-slate-200 text-base sm:text-lg leading-relaxed max-w-2xl font-body">
-                Official management and secure sheet music repository for the 888 Avenger Royal Canadian Air Cadet Squadron Military Band. Serving cadet musicians at <strong>Walter Moberly Elementary School</strong> in South Vancouver with musical mastery, ceremonial drill, and leadership since 2010.
+                Official management and secure sheet music repository for the Phantom Flight Military Band. Serving cadet musicians at <strong></strong> in South Vancouver with musical mastery, ceremonial drill, and leadership since 2010.
               </p>
 
               {/* Action Buttons */}
@@ -81,12 +80,12 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 </button>
 
                 <a
-                  href="http://888aircadets.ca/"
+                  href="http://Phantom Flight/"
                   target="_blank"
                   rel="noreferrer"
                   className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-[#0F2850] hover:bg-[#15386E] text-amber-300 border border-amber-400/50 font-semibold text-sm transition-colors shadow-md"
                 >
-                  <span>Official 888aircadets.ca</span>
+                  <span>Official Phantom Flight</span>
                   <ExternalLink className="w-4 h-4" />
                 </a>
               </div>
@@ -94,11 +93,11 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               {/* Verified Squadron Facts */}
               <div className="grid grid-cols-3 gap-4 pt-6 border-t border-blue-900/60 text-xs">
                 <div className="p-3 rounded-lg bg-[#07172F]/80 border border-blue-900/60">
-                  <span className="font-mono text-base font-bold text-amber-300 block">Vancouver, BC</span>
+                  <span className="font-mono text-base font-bold text-amber-300 block"></span>
                   <p className="text-slate-300 mt-0.5">South Vancouver Unit</p>
                 </div>
                 <div className="p-3 rounded-lg bg-[#07172F]/80 border border-blue-900/60">
-                  <span className="font-mono text-base font-bold text-white block">Walter Moberly</span>
+                  <span className="font-mono text-base font-bold text-white block"></span>
                   <p className="text-slate-300 mt-0.5">1000 E 59th Ave</p>
                 </div>
                 <div className="p-3 rounded-lg bg-[#07172F]/80 border border-blue-900/60">
@@ -121,7 +120,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
 
                 <div className="space-y-1.5 mt-2">
                   <h2 className="font-heading text-xl font-bold text-white tracking-wide">
-                    888 Avenger Squadron
+                    Phantom Flight
                   </h2>
                   <p className="text-xs font-mono text-amber-300 font-semibold tracking-wider uppercase">
                     Royal Canadian Air Cadets · Phantom Flight
@@ -135,7 +134,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 <div className="mt-6 pt-5 border-t border-blue-900/80 grid grid-cols-2 gap-3 text-left">
                   <div className="p-2.5 rounded-lg bg-[#06142A] border border-blue-900/70">
                     <p className="text-[10px] text-slate-400 uppercase font-mono font-semibold">Parade Square</p>
-                    <p className="text-xs font-bold text-white">Walter Moberly Gym</p>
+                    <p className="text-xs font-bold text-white"> Gym</p>
                   </div>
                   <div className="p-2.5 rounded-lg bg-[#06142A] border border-blue-900/70">
                     <p className="text-[10px] text-slate-400 uppercase font-mono font-semibold">Cadet Security</p>
@@ -301,7 +300,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 Squadron Routine Orders
               </span>
               <h3 className="text-xl font-bold text-white font-heading">
-                Upcoming 888 Avenger Band Engagements (Vancouver, BC)
+                Upcoming Phantom Flight Engagements ()
               </h3>
             </div>
           </div>
