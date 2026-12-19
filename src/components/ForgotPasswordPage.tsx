@@ -63,7 +63,7 @@ export const ForgotPasswordPage: React.FC<Props> = ({ onBackToLogin }) => {
         <div className="flex flex-col items-center text-center mb-6">
           <SquadronCrest size="md" />
           <h2 className="font-heading text-2xl font-black text-slate-900 mt-3 tracking-tight">Reset Password</h2>
-          <p className="text-xs text-slate-500 mt-1">888 Avenger Band Portal</p>
+          <p className="text-xs text-slate-500 mt-1">Phantom Flight Portal</p>
         </div>
         {error && <div className="mb-4 p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-700 flex items-start gap-2"><AlertCircle className="w-4 h-4 shrink-0" /><span>{error}</span></div>}
         {message && <div className="mb-4 p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-700 flex items-start gap-2"><CheckCircle2 className="w-4 h-4 shrink-0" /><span>{message}</span></div>}
@@ -90,7 +90,7 @@ export const ForgotPasswordPage: React.FC<Props> = ({ onBackToLogin }) => {
           </form>
         )}
       </div>
-      <div className="text-center text-xs text-slate-400 mt-4">888 Avenger RCACS Band · Walter Moberly Elementary · Vancouver, BC</div>
+      <div className="text-center text-xs text-slate-400 mt-4">Phantom Flight ·  · </div>
     </div>
   );
 };
