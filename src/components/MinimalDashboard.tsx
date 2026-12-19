@@ -716,7 +716,7 @@ export const MinimalDashboard: React.FC<MinimalDashboardProps> = ({
             </div>
             <nav className="p-3 space-y-1 overflow-y-auto">
               {(role === 'member' ? [
-                { id: 'locker', label: 'Sheet Music Locker', icon: Music, count: myAssignedMusic.length },
+                { id: 'locker', label: 'Cadet Band Portal', icon: Music, count: myAssignedMusic.length },
                 { id: 'mros', label: 'Important Documents', icon: FileSpreadsheet },
                 { id: 'calendar', label: 'Squadron Calendar', icon: Calendar, count: calendarEvents.length },
                 { id: 'attendance', label: 'My Attendance', icon: CheckCircle, count: attendanceStats.rate + '%' },
@@ -805,7 +805,7 @@ export const MinimalDashboard: React.FC<MinimalDashboardProps> = ({
           {role === 'member' ? (
             <>
               {[
-                { id: 'locker', label: 'Sheet Music Locker', icon: Music, count: myAssignedMusic.length },
+                { id: 'locker', label: 'Cadet Band Portal', icon: Music, count: myAssignedMusic.length },
                 { id: 'mros', label: 'Important Documents', icon: FileSpreadsheet },
                 { id: 'calendar', label: 'Squadron Calendar', icon: Calendar, count: calendarEvents.length },
                 { id: 'attendance', label: 'My Attendance', icon: CheckCircle, count: `${attendanceStats.rate}%` },
