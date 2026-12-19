@@ -19,11 +19,8 @@ export const SplashPage: React.FC<SplashPageProps> = ({ onGoToLogin }) => {
     <div className="min-h-screen bg-white text-slate-800 flex flex-col font-body">
       <header className="w-full bg-white/95 backdrop-blur-md border-b border-sky-100 sticky top-0 z-30">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-          <div className="flex items-center gap-3">
+          <div className="flex items-center">
             <SquadronCrest size="sm" />
-            <span className="font-heading font-black text-sm tracking-tight text-slate-900">
-              Phantom Flight
-            </span>
           </div>
           <button
             onClick={onGoToLogin}
