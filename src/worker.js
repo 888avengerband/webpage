@@ -323,7 +323,7 @@ async function sendGmailEmail(request, env) {
     };
     const command = async (line, codes) => { await writer.write(new TextEncoder().encode(line + '\r\n')); await expect(codes); };
     await expect([220]);
-    await command('EHLO web.phantomflightband.workers.dev', [250]);
+    await command('EHLO webpage.phantomflightband.workers.dev', [250]);
     await command('AUTH LOGIN', [334]);
     await command(btoa(env.GMAIL_ADDRESS), [334]);
     await command(btoa(env.GMAIL_APP_PASSWORD.replace(/\s/g, '')), [235]);
