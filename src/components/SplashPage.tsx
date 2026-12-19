@@ -3,7 +3,6 @@ import {
   Music,
   Clock,
   ArrowRight,
-  Shield,
   BookOpen,
   Award,
   Users,
@@ -35,11 +34,6 @@ export const SplashPage: React.FC<SplashPageProps> = ({ onGoToLogin }) => {
       <main className="relative flex-1 w-full overflow-hidden bg-[radial-gradient(ellipse_at_top,_#f4fbff_0%,_#d9efff_48%,_#b9def7_100%)]"><div className="pointer-events-none absolute inset-0 opacity-[0.12]" style={{backgroundImage:'linear-gradient(rgba(30,64,100,.35) 1px,transparent 1px),linear-gradient(90deg,rgba(30,64,100,.35) 1px,transparent 1px)',backgroundSize:'44px 44px'}} /><div className="relative max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20 flex flex-col items-center text-center">
         <div className="mb-7 p-5 sm:p-6 rounded-[2rem] bg-white/55 border border-white/70 shadow-2xl shadow-sky-900/10 backdrop-blur-sm">
           <SquadronCrest size="xl" showMotto={false} />
-        </div>
-
-        <div className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-amber-400/10 border border-amber-300/30 text-amber-200 text-[10px] sm:text-xs font-mono font-bold tracking-[0.16em] mb-5">
-          <Shield className="w-3.5 h-3.5 text-amber-300" />
-          <span>ROYAL CANADIAN AIR CADETS</span>
         </div>
 
         <h1 className="font-heading text-4xl sm:text-7xl font-black text-[#102a43] tracking-tight leading-[1.05] max-w-3xl drop-shadow-xl">
