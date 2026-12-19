@@ -107,8 +107,8 @@ export const PdfViewerModal: React.FC<PdfViewerModalProps> = ({
             {/* Sheet Music Header */}
             <div className="border-b-2 border-slate-900 pb-4 mb-6 text-center relative">
               <div className="absolute left-0 top-0 text-left">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-slate-700">888 Avenger RCACS Band</span>
-                <p className="text-[9px] text-slate-400 font-mono">Vancouver, BC</p>
+                <span className="text-[11px] font-bold uppercase tracking-wider text-slate-700">Phantom Flight</span>
+                <p className="text-[9px] text-slate-400 font-mono"></p>
               </div>
               <div className="absolute right-0 top-0 text-right">
                 <span className="text-xs font-bold text-sky-700 bg-sky-50 border border-sky-200 px-2 py-0.5 rounded-lg">
@@ -164,7 +164,7 @@ export const PdfViewerModal: React.FC<PdfViewerModalProps> = ({
                       <FileText className="w-8 h-8 text-sky-600 mx-auto mb-2" />
                       <p className="text-sm font-bold text-slate-800">{instrumentPart}</p>
                       <p className="text-xs text-slate-500 mt-1 mb-3">
-                        888 Avenger Band Secure Locker. You can view or download the complete score PDF.
+                        Phantom Flight Secure Locker. You can view or download the complete score PDF.
                       </p>
                       <a
                         href={fileUrl}
@@ -181,7 +181,7 @@ export const PdfViewerModal: React.FC<PdfViewerModalProps> = ({
               )}
 
               <div className="flex items-center justify-between text-[11px] text-slate-400 pt-4 border-t border-slate-100">
-                <span>Property of 888 Avenger Royal Canadian Air Cadet Squadron Band</span>
+                <span>Property of Phantom Flight</span>
                 <span className="font-mono">Cadet Use Only</span>
               </div>
             </div>
@@ -194,7 +194,7 @@ export const PdfViewerModal: React.FC<PdfViewerModalProps> = ({
             <Shield className="w-3.5 h-3.5 text-sky-600" />
             Cadet Authorized Access · Row-Level Security Protected
           </span>
-          <span className="text-slate-400 font-mono text-[11px]">888-AVENGER-BAND</span>
+          <span className="text-slate-400 font-mono text-[11px]">PHANTOM-FLIGHT</span>
         </div>
       </div>
     </div>
