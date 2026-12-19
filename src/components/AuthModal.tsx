@@ -98,7 +98,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
             </div>
             <div>
               <h3 className="text-sm font-semibold text-white">Cadet Portal Authentication</h3>
-              <p className="text-xs text-slate-400">888 Avenger RCACS Band Secure Access</p>
+              <p className="text-xs text-slate-400">Phantom Flight Secure Access</p>
             </div>
           </div>
           <button
