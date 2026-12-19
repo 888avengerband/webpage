@@ -612,7 +612,7 @@ export const MinimalDashboard: React.FC<MinimalDashboardProps> = ({
     };
     if (exportLayout === 'user') {
       members.forEach(cadet => {
-        const rows: (string | number)[][] = [['Date', 'Event', 'Rank', 'Cadet Name', 'Cadet365 Email', 'Instrument', 'Status']];
+        const rows: (string | number)[][] = [['Date', 'Event', 'Rank', 'Cadet Name', 'Account Email', 'Instrument', 'Status']];
         selectedDates.forEach(date => {
           const eventTitle = calendarEvents.filter(evt => evt.date === date).map(evt => evt.title).join(' / ') || 'Rehearsal / Event';
           const rec = attendanceRecords.find(r => r.profile_id === cadet.id && r.date === date);
@@ -624,7 +624,7 @@ export const MinimalDashboard: React.FC<MinimalDashboardProps> = ({
       selectedDates.forEach(date => {
         const events = calendarEvents.filter(evt => evt.date === date);
         const eventTitle = events.map(evt => evt.title).join(' / ') || 'Rehearsal / Event';
-        const rows: (string | number)[][] = [['Cadet Name', 'Rank', 'Cadet365 Email', 'Instrument', 'Date', 'Event', 'Status']];
+        const rows: (string | number)[][] = [['Cadet Name', 'Rank', 'Account Email', 'Instrument', 'Date', 'Event', 'Status']];
         members.forEach(cadet => {
           const rec = attendanceRecords.find(r => r.profile_id === cadet.id && r.date === date);
           rows.push([`${cadet.first_name} ${cadet.last_name}`, cadet.rank, cadet.cadet365_email, cadet.instrument, date, eventTitle, rec?.status || 'Unrecorded']);
@@ -1240,7 +1240,7 @@ export const MinimalDashboard: React.FC<MinimalDashboardProps> = ({
               </div>
 
               <div>
-                <label className="block font-medium text-slate-700 mb-1">Cadet365 Email *</label>
+                <label className="block font-medium text-slate-700 mb-1">Account Email *</label>
                 <input
                   type="email"
                   required
@@ -1859,7 +1859,7 @@ export const MinimalDashboard: React.FC<MinimalDashboardProps> = ({
                     <th className="px-5 py-3">Name</th>
                     <th className="px-4 py-3">Rank</th>
                     <th className="px-4 py-3">Instrument</th>
-                    <th className="px-4 py-3">Cadet365 / Defense Email</th>
+                    <th className="px-4 py-3">Account Email</th>
                     <th className="px-4 py-3">Phone</th>
                     <th className="px-5 py-3 text-right">Action</th>
                   </tr>
@@ -1894,7 +1894,7 @@ export const MinimalDashboard: React.FC<MinimalDashboardProps> = ({
                               type: 'cadet',
                               id: cadet.id,
                               title: `${cadet.rank} ${cadet.first_name} ${cadet.last_name}`,
-                              subtitle: `Cadet365: ${cadet.cadet365_email} · Instrument: ${cadet.instrument}`,
+                              subtitle: `Email: ${cadet.cadet365_email} · Instrument: ${cadet.instrument}`,
                             });
                           }}
                           className="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors"
@@ -2450,7 +2450,7 @@ export const MinimalDashboard: React.FC<MinimalDashboardProps> = ({
                 </div>
 
                 <div>
-                  <label className="block font-medium text-slate-700 mb-1">Cadet365 Email *</label>
+                  <label className="block font-medium text-slate-700 mb-1">Account Email *</label>
                   <input
                     type="email"
                     required
@@ -2492,7 +2492,7 @@ export const MinimalDashboard: React.FC<MinimalDashboardProps> = ({
                         type: 'cadet',
                         id: selectedCadetModal.id,
                         title: `${selectedCadetModal.rank} ${selectedCadetModal.first_name} ${selectedCadetModal.last_name}`,
-                        subtitle: `Cadet365: ${selectedCadetModal.cadet365_email} · Will permanently remove from squadron roster`,
+                        subtitle: `Email: ${selectedCadetModal.cadet365_email} · Will permanently remove from squadron roster`,
                       });
                     }}
                     className="px-3.5 py-2 rounded-xl text-rose-600 hover:bg-rose-50 border border-rose-200 font-semibold transition-colors flex items-center gap-1.5"
