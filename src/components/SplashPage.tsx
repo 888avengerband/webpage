@@ -16,7 +16,7 @@ interface SplashPageProps {
 
 export const SplashPage: React.FC<SplashPageProps> = ({ onGoToLogin }) => {
   return (
-    <div className="min-h-screen bg-[#d9efff] text-slate-900 flex flex-col font-body">
+    <div className="min-h-screen bg-[#d9efff] text-slate-900 flex flex-col font-body [&_.text-white]:!text-[#102a43]">
       <header className="w-full bg-[#c5e5fa]/90 backdrop-blur-xl border-b border-sky-300/60 sticky top-0 z-30">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
           <div className="flex items-center">
@@ -77,7 +77,7 @@ export const SplashPage: React.FC<SplashPageProps> = ({ onGoToLogin }) => {
               <Music className="w-5 h-5" />
             </div>
             <h3 className="font-bold text-[#102a43] text-sm">Cadet Band Portal</h3>
-            <p className="text-xs text-slate-300 mt-2 leading-relaxed">
+            <p className="text-xs text-slate-700 mt-2 leading-relaxed">
               Direct access to assigned instrument parts, scores, PDF preview, and downloads.
             </p>
             <div className="mt-5 pt-4 border-t border-white/10 text-[10px] text-slate-600 font-mono flex items-center gap-1.5">
@@ -91,10 +91,10 @@ export const SplashPage: React.FC<SplashPageProps> = ({ onGoToLogin }) => {
               <Award className="w-5 h-5" />
             </div>
             <h3 className="font-bold text-[#102a43] text-sm">Phantom Flight Excellence</h3>
-            <p className="text-xs text-slate-300 mt-2 leading-relaxed">
+            <p className="text-xs text-slate-700 mt-2 leading-relaxed">
               Ceremonial drill, musical performance, and leadership through teamwork.
             </p>
-            <div className="mt-5 pt-4 border-t border-white/10 text-[10px] text-slate-300 font-mono flex items-center gap-1.5">
+            <div className="mt-5 pt-4 border-t border-white/10 text-[10px] text-slate-700 font-mono flex items-center gap-1.5">
               <Users className="w-3.5 h-3.5 text-amber-300 shrink-0" />
               <span>Royal Canadian Air Cadets</span>
             </div>
