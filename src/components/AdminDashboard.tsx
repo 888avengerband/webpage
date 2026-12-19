@@ -167,7 +167,7 @@ export const AdminDashboard: React.FC = () => {
 
   // Export Attendance to CSV
   const handleExportCsv = () => {
-    const headers = ['Cadet Name', 'Rank', 'Cadet365 Email', 'Instrument', 'Date', 'Status'];
+    const headers = ['Cadet Name', 'Rank', 'Account Email', 'Instrument', 'Date', 'Status'];
     const rows: string[][] = [];
 
     profiles
@@ -436,7 +436,7 @@ export const AdminDashboard: React.FC = () => {
                   <tr>
                     <th className="px-6 py-3">Cadet Name & Rank</th>
                     <th className="px-4 py-3">Instrument</th>
-                    <th className="px-4 py-3">Cadet365 Email</th>
+                    <th className="px-4 py-3">Account Email</th>
                     <th className="px-4 py-3 text-center">Current Status</th>
                     <th className="px-6 py-3 text-right">Quick Mark Action</th>
                   </tr>
@@ -599,7 +599,7 @@ export const AdminDashboard: React.FC = () => {
                     <th className="px-6 py-3.5">Cadet Member</th>
                     <th className="px-4 py-3.5">Rank</th>
                     <th className="px-4 py-3.5">Instrument</th>
-                    <th className="px-4 py-3.5">Cadet365 Email</th>
+                    <th className="px-4 py-3.5">Account Email</th>
                     <th className="px-4 py-3.5">Phone (Staff View)</th>
                     <th className="px-4 py-3.5 text-center">Attendance Rate</th>
                     <th className="px-6 py-3.5 text-right">Actions</th>
