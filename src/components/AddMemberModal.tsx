@@ -167,7 +167,7 @@ export const AddMemberModal: React.FC<AddMemberModalProps> = ({ isOpen, onClose 
               required
               value={cadet365Email}
               onChange={e => setCadet365Email(e.target.value)}
-              placeholder="JSmith123@cdt.cadets.gc.ca or john.shith@cadets.gc.ca"
+              placeholder="name@example.com"
               className="w-full px-3 py-2 font-mono bg-white border border-slate-300 rounded-xl text-slate-900 focus:outline-none focus:border-sky-500"
             />
             <p className="text-[10px] text-slate-400 mt-1">
