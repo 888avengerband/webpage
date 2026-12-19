@@ -55,6 +55,7 @@ import { UploadMusicModal } from './UploadMusicModal';
 import { AssignPartModal } from './AssignPartModal';
 import { SquadronCalendarView } from './SquadronCalendarView';
 import { MROSection } from './MROSection';
+import { StaffPage } from './StaffPage';
 
 const SheetMusicHtmlPreview: React.FC<{ fileUrl: string; title: string }> = ({ fileUrl, title }) => {
   const [html, setHtml] = useState<string | null>(null);
@@ -147,8 +148,8 @@ export const MinimalDashboard: React.FC<MinimalDashboardProps> = ({
   } = useBandData();
 
   // Active sub-tab depending on role
-  const [memberTab, setMemberTab] = useState<'locker' | 'mros' | 'calendar' | 'attendance' | 'absence' | 'profile'>('locker');
-  const [adminTab, setAdminTab] = useState<'rollcall' | 'calendar' | 'roster' | 'music' | 'my-parts' | 'mros' | 'profile' | 'send-email'>('rollcall');
+  const [memberTab, setMemberTab] = useState<'locker' | 'mros' | 'calendar' | 'attendance' | 'absence' | 'profile' | 'staff'>('locker');
+  const [adminTab, setAdminTab] = useState<'rollcall' | 'calendar' | 'roster' | 'music' | 'my-parts' | 'mros' | 'profile' | 'send-email' | 'staff'>('rollcall');
   const [emailToIds, setEmailToIds] = useState<string[] | null>(null);
   const [emailCcIds, setEmailCcIds] = useState<string[]>([]);
   const [emailSubject, setEmailSubject] = useState('');
@@ -722,6 +723,7 @@ export const MinimalDashboard: React.FC<MinimalDashboardProps> = ({
                 { id: 'attendance', label: 'My Attendance', icon: CheckCircle, count: attendanceStats.rate + '%' },
                 { id: 'absence', label: 'Excused Absence', icon: Clock, count: visibleExcusedAbsences.length },
                 { id: 'profile', label: 'My Profile', icon: User },
+                { id: 'staff', label: 'Staff', icon: Users },
               ] : [
                 { id: 'rollcall', label: 'Roll-Call & Absences', icon: CheckCircle, count: pendingAbsences.length },
                 { id: 'calendar', label: 'Calendar & Dates', icon: Calendar, count: calendarEvents.length },
@@ -731,6 +733,7 @@ export const MinimalDashboard: React.FC<MinimalDashboardProps> = ({
                 { id: 'mros', label: 'Important Documents', icon: FileSpreadsheet },
                 { id: 'send-email', label: 'Send Email', icon: Mail },
                 { id: 'profile', label: 'Admin / Officer Profile', icon: User },
+                { id: 'staff', label: 'Staff', icon: Users },
               ]).map(item => {
                 const Icon = item.icon;
                 const isActive = role === 'member' ? memberTab === item.id : adminTab === item.id;
@@ -811,6 +814,7 @@ export const MinimalDashboard: React.FC<MinimalDashboardProps> = ({
                 { id: 'attendance', label: 'My Attendance', icon: CheckCircle, count: `${attendanceStats.rate}%` },
                 { id: 'absence', label: 'Excused Absence', icon: Clock, count: visibleExcusedAbsences.length },
                 { id: 'profile', label: 'My Profile', icon: User },
+                { id: 'staff', label: 'Staff', icon: Users },
               ].map(t => {
                 const Icon = t.icon;
                 const isActive = memberTab === t.id;
@@ -850,6 +854,7 @@ export const MinimalDashboard: React.FC<MinimalDashboardProps> = ({
                 { id: 'mros', label: 'Important Documents', icon: FileSpreadsheet },
                 { id: 'send-email', label: 'Send Email', icon: Mail },
                 { id: 'profile', label: 'Admin / Officer Profile', icon: User },
+                { id: 'staff', label: 'Staff', icon: Users },
               ].map(t => {
                 const Icon = t.icon;
                 const isActive = adminTab === t.id;
@@ -880,6 +885,8 @@ export const MinimalDashboard: React.FC<MinimalDashboardProps> = ({
             </>
           )}
         </div>
+
+        {(role === 'member' && memberTab === 'staff' || role === 'admin' && adminTab === 'staff') && <StaffPage />}
 
         {role === 'member' && memberTab === 'locker' && (
           <div className="space-y-4">
