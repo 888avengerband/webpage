@@ -5,13 +5,15 @@ import { SplashPage } from './components/SplashPage';
 import { LoginPage } from './components/LoginPage';
 import { MinimalDashboard } from './components/MinimalDashboard';
 import { ForgotPasswordPage } from './components/ForgotPasswordPage';
+import { DisclaimerPage } from './components/DisclaimerPage';
 
-type AppRoute = '/' | '/login' | '/forgot-password' | '/home';
+type AppRoute = '/' | '/login' | '/forgot-password' | '/home' | '/disclaimer';
 
 const normalizePath = (path: string): AppRoute => {
   if (path === '/login') return '/login';
   if (path === '/forgot-password') return '/forgot-password';
   if (path === '/home') return '/home';
+  if (path === '/disclaimer') return '/disclaimer';
   return '/';
 };
 
@@ -40,6 +42,8 @@ const MainAppContent: React.FC = () => {
     <div className="min-h-screen bg-slate-50 text-slate-900 font-body selection:bg-sky-200 selection:text-sky-900">
       {/* 1. Splash Page */}
       {route === '/' && <SplashPage onGoToLogin={() => navigate('/login')} />}
+
+      {route === '/disclaimer' && <DisclaimerPage onBack={() => navigate('/')} />}
 
       {/* 2. Login Page */}
       {route === '/login' && (
