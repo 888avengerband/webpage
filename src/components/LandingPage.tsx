@@ -61,7 +61,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white leading-tight drop-shadow-sm"
                 style={{ textWrap: 'balance' }}
               >
-                Avenger Squadron Band Portal
+                Phantom Flight Portal
               </h1>
 
               <p className="text-slate-200 text-base sm:text-lg leading-relaxed max-w-2xl font-body">
@@ -151,7 +151,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-10">
           <span className="text-xs font-mono text-amber-300 uppercase tracking-widest font-bold">
-            888 Squadron Instrumentation
+            Phantom Flight Instrumentation
           </span>
           <h2 className="font-heading text-2xl font-bold text-white mt-1">
             Military Concert & Marching Band Sections
