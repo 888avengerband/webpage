@@ -72,7 +72,7 @@ export const ForgotPasswordPage: React.FC<Props> = ({ onBackToLogin }) => {
             <label className="block text-xs font-medium text-slate-700">Account Email</label>
             <div className="relative">
               <Mail className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
-              <input type="email" required value={email} onChange={e => setEmail(e.target.value)} placeholder="name@cdt.cadets.gc.ca" className="w-full pl-9 pr-3 py-2 border border-slate-200 rounded-xl font-mono" />
+              <input type="email" required value={email} onChange={e => setEmail(e.target.value)} placeholder="name@example.com" className="w-full pl-9 pr-3 py-2 border border-slate-200 rounded-xl font-mono" />
             </div>
             <button type="submit" disabled={loading} className="w-full py-2.5 rounded-xl bg-sky-500 hover:bg-sky-600 text-white font-bold text-xs disabled:opacity-50">{loading ? 'Sending...' : 'Send Reset Instructions'}</button>
           </form>
