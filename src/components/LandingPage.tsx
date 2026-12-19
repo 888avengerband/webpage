@@ -75,7 +75,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                   className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-gradient-to-r from-amber-400 via-amber-300 to-amber-400 hover:from-amber-300 hover:to-amber-200 text-slate-950 font-bold text-sm shadow-xl shadow-amber-400/20 transition-all hover:scale-[1.02] active:scale-[0.98]"
                 >
                   <Music className="w-4 h-4 text-slate-950" />
-                  <span>Enter Cadet Music Locker</span>
+                  <span>Enter Cadet Band Portal</span>
                   <ChevronRight className="w-4 h-4 ml-0.5" />
                 </button>
 
@@ -235,7 +235,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             onClick={() => onEnterPortal('member')}
             className="mt-3 md:mt-0 text-xs font-bold text-amber-300 hover:text-amber-200 inline-flex items-center gap-1 transition-colors"
           >
-            <span>Open Cadet Music Locker</span>
+            <span>Open Cadet Band Portal</span>
             <ChevronRight className="w-3.5 h-3.5" />
           </button>
         </div>
