@@ -117,7 +117,7 @@ export const UploadMusicModal: React.FC<UploadMusicModalProps> = ({ isOpen, onCl
         main{max-width:1040px;margin:26px auto;padding:0 18px 48px}.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;color:#607087;font-size:12px}.count{font-weight:700;color:#294767}.score-page{background:#fff;border:1px solid #dce4ed;border-radius:16px;padding:clamp(12px,2vw,22px);margin:0 0 18px;box-shadow:0 5px 20px #18324d0b;content-visibility:auto;contain-intrinsic-size:900px}
         .page-label{font-size:10px;letter-spacing:.15em;font-weight:800;color:#6b829b;margin:0 0 12px}.score-page img{display:block;width:100%;height:auto;max-height:calc(100vh - 150px);object-fit:contain;border-radius:8px}.score-page iframe{display:block;width:100%;height:min(88vh,1100px);border:0;border-radius:8px;background:#f8fafc}.open-file{display:inline-block;margin-top:12px;color:#1768a8;font-size:12px;font-weight:700;text-decoration:none}.open-file:hover{text-decoration:underline}
         @media(max-width:600px){.topbar{padding:22px 18px}.toolbar{align-items:flex-start;flex-direction:column}.score-page{border-radius:12px;padding:10px}.score-page iframe{height:78vh}}
-      </style></head><body><header class="topbar"><div class="eyebrow">888 Avenger Squadron Band</div><h1>Sheet Music</h1><p>Combined score · ${uploadedAssets.length} sections</p></header><main><div class="toolbar"><span class="count">${uploadedAssets.length} score sections</span><span>Each section is shown in reading order</span></div>${sections}</main></body></html>`;
+      </style></head><body><header class="topbar"><div class="eyebrow">Phantom Flight</div><h1>Sheet Music</h1><p>Combined score · ${uploadedAssets.length} sections</p></header><main><div class="toolbar"><span class="count">${uploadedAssets.length} score sections</span><span>Each section is shown in reading order</span></div>${sections}</main></body></html>`;
       const viewerPath = `viewers/combined-${Date.now()}-${Math.random().toString(36).slice(2)}.html`;
       const { error: viewerError } = await supabase.storage.from('sheet-music').upload(viewerPath, new Blob([html], { type: 'text/html' }), {
         contentType: 'text/html',
@@ -151,7 +151,7 @@ export const UploadMusicModal: React.FC<UploadMusicModalProps> = ({ isOpen, onCl
 
     if (isEditingSong) {
       if (!title.trim()) { alert('Please enter a piece title'); return; }
-      const saved = await updateSheetMusic(editingSong!.id, { title: title.trim(), composer: composer.trim() || 'Arranged for 888 Avenger Band' });
+      const saved = await updateSheetMusic(editingSong!.id, { title: title.trim(), composer: composer.trim() || 'Arranged for Phantom Flight' });
       if (!saved) throw new Error('The piece details could not be saved to the shared catalogue.');
     } else if (!editingPart && mode === 'new_song') {
       if (!title.trim()) {
@@ -199,7 +199,7 @@ export const UploadMusicModal: React.FC<UploadMusicModalProps> = ({ isOpen, onCl
             </div>
             <div>
               <h3 className="text-sm font-bold text-slate-900">{editingPart ? 'Edit Music Part' : isEditingSong ? 'Edit Piece Details' : 'Upload Sheet Music & Song Part'}</h3>
-              <p className="text-xs text-slate-500">888 Avenger Squadron Repertoire</p>
+              <p className="text-xs text-slate-500">Phantom Flight Repertoire</p>
             </div>
           </div>
           <button
