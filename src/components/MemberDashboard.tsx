@@ -552,7 +552,7 @@ export const MemberDashboard: React.FC = () => {
 
             <div>
               <label className="block font-medium text-slate-400 mb-1">
-                Cadet365 Email (Primary Auth)
+                Account Email
               </label>
               <input
                 type="email"
@@ -561,7 +561,7 @@ export const MemberDashboard: React.FC = () => {
                 className="w-full px-3 py-2 font-mono bg-slate-950/50 border border-slate-800 rounded-lg text-slate-400 cursor-not-allowed"
               />
               <span className="text-[10px] text-slate-500 mt-1 block">
-                Cadet365 email accounts are managed by the Department of National Defence / RCSU.
+                Your account email is used to sign in.
               </span>
             </div>
 
