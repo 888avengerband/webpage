@@ -719,11 +719,11 @@ export const MinimalDashboard: React.FC<MinimalDashboardProps> = ({
               {(role === 'member' ? [
                 { id: 'locker', label: 'Cadet Band Portal', icon: Music, count: myAssignedMusic.length },
                 { id: 'mros', label: 'Important Documents', icon: FileSpreadsheet },
+                { id: 'staff', label: 'Staff', icon: Users },
                 { id: 'calendar', label: 'Squadron Calendar', icon: Calendar, count: calendarEvents.length },
                 { id: 'attendance', label: 'My Attendance', icon: CheckCircle, count: attendanceStats.rate + '%' },
                 { id: 'absence', label: 'Excused Absence', icon: Clock, count: visibleExcusedAbsences.length },
                 { id: 'profile', label: 'My Profile', icon: User },
-                { id: 'staff', label: 'Staff', icon: Users },
               ] : [
                 { id: 'rollcall', label: 'Roll-Call & Absences', icon: CheckCircle, count: pendingAbsences.length },
                 { id: 'calendar', label: 'Calendar & Dates', icon: Calendar, count: calendarEvents.length },
@@ -731,9 +731,9 @@ export const MinimalDashboard: React.FC<MinimalDashboardProps> = ({
                 { id: 'music', label: 'Music & Parts Manager', icon: Music, count: sheetMusic.length },
                 { id: 'my-parts', label: 'My Parts', icon: Music, count: myAssignedMusic.length },
                 { id: 'mros', label: 'Important Documents', icon: FileSpreadsheet },
+                { id: 'staff', label: 'Staff', icon: Users },
                 { id: 'send-email', label: 'Send Email', icon: Mail },
                 { id: 'profile', label: 'Admin / Officer Profile', icon: User },
-                { id: 'staff', label: 'Staff', icon: Users },
               ]).map(item => {
                 const Icon = item.icon;
                 const isActive = role === 'member' ? memberTab === item.id : adminTab === item.id;
@@ -810,11 +810,11 @@ export const MinimalDashboard: React.FC<MinimalDashboardProps> = ({
               {[
                 { id: 'locker', label: 'Cadet Band Portal', icon: Music, count: myAssignedMusic.length },
                 { id: 'mros', label: 'Important Documents', icon: FileSpreadsheet },
+                { id: 'staff', label: 'Staff', icon: Users },
                 { id: 'calendar', label: 'Squadron Calendar', icon: Calendar, count: calendarEvents.length },
                 { id: 'attendance', label: 'My Attendance', icon: CheckCircle, count: `${attendanceStats.rate}%` },
                 { id: 'absence', label: 'Excused Absence', icon: Clock, count: visibleExcusedAbsences.length },
                 { id: 'profile', label: 'My Profile', icon: User },
-                { id: 'staff', label: 'Staff', icon: Users },
               ].map(t => {
                 const Icon = t.icon;
                 const isActive = memberTab === t.id;
@@ -852,9 +852,9 @@ export const MinimalDashboard: React.FC<MinimalDashboardProps> = ({
                 { id: 'music', label: 'Music & Parts Manager', icon: Music, count: sheetMusic.length },
                 { id: 'my-parts', label: 'My Parts', icon: Music, count: myAssignedMusic.length },
                 { id: 'mros', label: 'Important Documents', icon: FileSpreadsheet },
+                { id: 'staff', label: 'Staff', icon: Users },
                 { id: 'send-email', label: 'Send Email', icon: Mail },
                 { id: 'profile', label: 'Admin / Officer Profile', icon: User },
-                { id: 'staff', label: 'Staff', icon: Users },
               ].map(t => {
                 const Icon = t.icon;
                 const isActive = adminTab === t.id;
