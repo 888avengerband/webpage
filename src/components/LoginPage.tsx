@@ -74,11 +74,10 @@ export const LoginPage: React.FC<LoginPageProps> = ({
         <div className="flex flex-col items-center text-center mb-6">
           <SquadronCrest size="md" />
           <h2 className="font-heading text-2xl font-black text-slate-900 mt-3 tracking-tight">
-            <span className="font-squadron-num text-sky-600 font-black mr-1">888</span>
             Avenger Band Portal
           </h2>
           <p className="text-xs text-slate-500 mt-1">
-            Phantom Flight · Member Authentication · Vancouver, BC
+            Phantom Flight · Member Authentication · 
           </p>
         </div>
 
@@ -162,7 +161,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({
 
       {/* Footer info */}
       <div className="text-center text-xs text-slate-400 mt-4">
-        <span>888 Avenger RCACS Band · Walter Moberly Elementary · Vancouver, BC</span>
+        <span>Phantom Flight ·  · </span>
       </div>
     </div>
   );
