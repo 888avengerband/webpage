@@ -111,7 +111,7 @@ export const Header: React.FC<HeaderProps> = ({
               }`}
             >
               <Music className="w-3.5 h-3.5 text-amber-400" />
-              <span>Cadet Music Locker</span>
+              <span>Cadet Band Portal</span>
             </button>
 
             <button
@@ -263,7 +263,7 @@ export const Header: React.FC<HeaderProps> = ({
             onClick={() => setCurrentTab('member')}
             className={`px-3 py-1 rounded ${currentTab === 'member' ? 'text-amber-300 font-bold bg-[#102B52]' : 'text-slate-300'}`}
           >
-            Music Locker
+            Band Portal
           </button>
           <button
             onClick={() => setCurrentTab('admin')}
