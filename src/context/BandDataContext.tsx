@@ -592,7 +592,7 @@ export const BandDataProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     if (supabase && isSupabaseConfigured() && isLiveSupabase) {
       const { data: song, error: songError } = await supabase
         .from('sheet_music')
-        .insert([{ title: title.trim(), composer: composer.trim() || 'Arranged for 888 Avenger Band' }])
+        .insert([{ title: title.trim(), composer: composer.trim() || 'Arranged for  Phantom Flight' }])
         .select()
         .single();
       if (songError || !song) {
@@ -628,7 +628,7 @@ export const BandDataProvider: React.FC<{ children: React.ReactNode }> = ({ chil
 
     const newSongId = `song-${Date.now().toString(36)}`;
     const newPartId = `part-${Date.now().toString(36)}`;
-    const newSong: SheetMusic = { id: newSongId, title: title.trim(), composer: composer.trim() || 'Arranged for 888 Avenger Band', created_at: new Date().toISOString() };
+    const newSong: SheetMusic = { id: newSongId, title: title.trim(), composer: composer.trim() || 'Arranged for  Phantom Flight', created_at: new Date().toISOString() };
     const newPart: SongPart = { id: newPartId, song_id: newSongId, instrument_part: instrument.trim(), part_name: partName.trim(), file_url: fileUrl.trim(), created_at: new Date().toISOString() };
     setSheetMusic(prev => [newSong, ...prev]);
     setSongParts(prev => [...prev, newPart]);
