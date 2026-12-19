@@ -196,7 +196,7 @@ export const AdminDashboard: React.FC = () => {
     const encodedUri = encodeURI(csvContent);
     const link = document.createElement('a');
     link.setAttribute('href', encodedUri);
-    link.setAttribute('download', `888_Avenger_Band_Attendance_${new Date().toISOString().split('T')[0]}.csv`);
+    link.setAttribute('download', `Phantom_Flight_Band_Attendance_${new Date().toISOString().split('T')[0]}.csv`);
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -212,7 +212,7 @@ export const AdminDashboard: React.FC = () => {
               <span className="text-xs font-mono font-bold px-2.5 py-0.5 rounded bg-amber-400 text-slate-950 uppercase shadow-sm">
                 Officer & Band Senior Command Console
               </span>
-              <span className="text-xs text-amber-200/80 font-mono">888 Avenger Squadron Band (Vancouver, BC)</span>
+              <span className="text-xs text-amber-200/80 font-mono">Phantom Flight ()</span>
             </div>
             <h1 className="text-2xl font-bold text-white mt-1">Band Management Console</h1>
             <p className="text-xs text-slate-200 mt-0.5">
