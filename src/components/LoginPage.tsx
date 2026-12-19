@@ -22,11 +22,11 @@ export const LoginPage: React.FC<LoginPageProps> = ({
   const { signIn } = useAuth();
 
   const [email, setEmail] = useState(() => {
-    try { return localStorage.getItem('888band_saved_email') || ''; } catch { return ''; }
+    try { return localStorage.getItem('band_saved_email') || ''; } catch { return ''; }
   });
   const [password, setPassword] = useState('');
   const [rememberMe, setRememberMe] = useState(() => {
-    try { return localStorage.getItem('888band_remember_me') === 'true'; } catch { return false; }
+    try { return localStorage.getItem('band_remember_me') === 'true'; } catch { return false; }
   });
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
@@ -37,11 +37,11 @@ export const LoginPage: React.FC<LoginPageProps> = ({
     setLoading(true);
     try {
       if (rememberMe) {
-        localStorage.setItem('888band_remember_me', 'true');
-        localStorage.setItem('888band_saved_email', email.trim());
+        localStorage.setItem('band_remember_me', 'true');
+        localStorage.setItem('band_saved_email', email.trim());
       } else {
-        localStorage.removeItem('888band_remember_me');
-        localStorage.removeItem('888band_saved_email');
+        localStorage.removeItem('band_remember_me');
+        localStorage.removeItem('band_saved_email');
       }
     } catch { /* Browser storage may be disabled. */ }
 
@@ -74,7 +74,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({
         <div className="flex flex-col items-center text-center mb-6">
           <SquadronCrest size="md" />
           <h2 className="font-heading text-2xl font-black text-slate-900 mt-3 tracking-tight">
-            Avenger Band Portal
+            Phantom Flight Portal
           </h2>
           <p className="text-xs text-slate-500 mt-1">
             Phantom Flight · Member Authentication · 
