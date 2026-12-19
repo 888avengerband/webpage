@@ -83,7 +83,7 @@ export const AddMemberModal: React.FC<AddMemberModalProps> = ({ isOpen, onClose 
             </div>
             <div>
               <h3 className="text-sm font-bold text-slate-900">Add New Band Member</h3>
-              <p className="text-xs text-slate-500">888 Avenger Squadron Band Roster</p>
+              <p className="text-xs text-slate-500">Phantom Flight Roster</p>
             </div>
           </div>
           <button
