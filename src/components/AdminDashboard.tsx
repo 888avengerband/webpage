@@ -571,7 +571,7 @@ export const AdminDashboard: React.FC = () => {
                 let label = 'Last Name';
                 if (field === 'first_name') label = 'First Name';
                 if (field === 'rank') label = 'Rank';
-                if (field === 'cadet365_email') label = 'Cadet365';
+                if (field === 'cadet365_email') label = 'Email';
 
                 return (
                   <button
