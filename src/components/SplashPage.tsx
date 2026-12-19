@@ -42,8 +42,8 @@ export const SplashPage: React.FC<SplashPageProps> = ({ onGoToLogin }) => {
           <span>ROYAL CANADIAN AIR CADETS</span>
         </div>
 
-        <h1 className="font-heading text-4xl sm:text-7xl font-black text-white tracking-tight leading-[1.05] max-w-3xl drop-shadow-xl">
-          Phantom Flight
+        <h1 className="font-heading text-4xl sm:text-7xl font-black tracking-tight leading-[1.05] max-w-3xl drop-shadow-xl">
+          <span className="text-white">Phantom</span>{' '}<span className="text-amber-400">Flight</span>
         </h1>
 
         <p className="mt-5 text-slate-300 text-sm sm:text-lg leading-relaxed max-w-2xl font-body">
