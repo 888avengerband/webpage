@@ -647,7 +647,7 @@ export const MinimalDashboard: React.FC<MinimalDashboardProps> = ({
         <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <button type="button" onClick={() => setIsMobileNavOpen(true)} aria-label="Open navigation menu" aria-expanded={isMobileNavOpen} className="sm:hidden inline-flex items-center justify-center w-10 h-10 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-100"><Menu className="w-6 h-6" /></button>
-            <SquadronCrest size="sm" />
+            <SquadronCrest size="sm" className="[&>span:first-child]:!text-[#102a43]" />
           </div>
 
           <div className="flex items-center gap-3">
